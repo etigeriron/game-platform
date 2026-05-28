@@ -1,0 +1,96 @@
+# configs/config.yaml
+# 기본 설정 파일 (모든 환경의 공통 기본값)
+
+server:
+  host: "0.0.0.0"
+  port: 51311
+  mode: "debug"
+  read_timeout: 10s
+  write_timeout: 30s
+  shutdown_timeout: 15s
+
+grpc:
+  enabled: true
+  port: 51316
+  enable_reflection: true
+
+database:
+  host: "localhost"
+  port: 51312
+  user: "game_platform"
+  password: "game_platform_dev"
+  name: "game_platform"
+  ssl_mode: "disable"
+  max_open_conns: 50
+  max_idle_conns: 10
+  conn_max_lifetime: 30m
+
+redis:
+  host: "localhost"
+  port: 51313
+  password: ""
+  db: 0
+  pool_size: 50
+
+nats:
+  url: "nats://localhost:51314"
+  cluster_id: "game-platform"
+
+auth:
+  jwt:
+    secret: "dev-jwt-secret-change-me"
+    access_token_ttl: 1h
+    refresh_token_ttl: 720h
+  google:
+    client_id: ""
+  apple:
+    bundle_id: ""
+
+admin:
+  jwt:
+    secret: "admin-dev-jwt-secret-change-me"
+    access_token_ttl: 8h
+    refresh_token_ttl: 720h
+
+push:
+  fcm:
+    credentials_path: ""
+  apns:
+    key_path: ""
+    key_id: ""
+    team_id: ""
+    production: false
+  scheduler:
+    enabled: true
+    interval: 1m
+
+payment:
+  apple:
+    shared_secret: ""
+    sandbox: true
+  google:
+    credentials_path: ""
+
+observability:
+  log:
+    level: "debug"
+    format: "console"
+  tracing:
+    enabled: false
+    endpoint: "http://localhost:51319"
+  metrics:
+    enabled: true
+    port: 51317
+
+security:
+  max_body_size: 1048576  # 1MB
+  cors_allowed_origins:
+    - "http://localhost:51320"
+    - "http://localhost:51311"
+
+rate_limit:
+  rps: 100             # 글로벌 초당 요청 수
+  burst: 200           # 글로벌 버스트
+  user_rps: 20         # 유저별 초당 요청 수
+  user_burst: 40       # 유저별 버스트
+  cleanup_interval: 10m  # 비활성 limiter 정리 간격

@@ -1,0 +1,6 @@
+version: v2
+plugins:
+  - local: protoc-gen-cpp
+    out: generated
+  - local: grpc_cpp_plugin
+    out: generated

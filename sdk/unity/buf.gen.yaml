@@ -1,0 +1,10 @@
+version: v2
+plugins:
+  - local: protoc-gen-csharp
+    out: generated
+    opt:
+      - base_namespace=GamePlatform.Proto
+  - local: grpc_csharp_plugin
+    out: generated
+    opt:
+      - no_server

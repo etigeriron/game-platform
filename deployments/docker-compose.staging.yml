@@ -1,0 +1,44 @@
+# deployments/docker-compose.staging.yml
+# 스테이징 환경 오버라이드
+#
+# 사용법:
+#   docker compose -f deployments/docker-compose.yml -f deployments/docker-compose.staging.yml up -d
+
+services:
+  api:
+    environment:
+      GAMEPLATFORM_SERVER_MODE: "release"
+      GAMEPLATFORM_OBSERVABILITY_LOG_LEVEL: "debug"
+      GAMEPLATFORM_OBSERVABILITY_LOG_FORMAT: "json"
+      GAMEPLATFORM_OBSERVABILITY_TRACING_ENABLED: "true"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+        reservations:
+          cpus: "0.25"
+          memory: 128M
+
+  admin-web:
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 128M
+
+  postgres:
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-staging_password}
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+
+  redis:
+    command: >
+      redis-server
+      --appendonly yes
+      --maxmemory 128mb
+      --maxmemory-policy allkeys-lru

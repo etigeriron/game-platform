@@ -1,0 +1,8 @@
+version: v2
+plugins:
+  - local: protoc-gen-java
+    out: src/main/java
+  - local: protoc-gen-grpc-java
+    out: src/main/java
+  - local: protoc-gen-grpc-kotlin
+    out: src/main/kotlin

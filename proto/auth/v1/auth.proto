@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+package auth.v1;
+
+option go_package = "github.com/lagneid/game-platform/gen/go/auth/v1;authv1";
+option csharp_namespace = "GamePlatform.Proto.Auth.V1";
+
+import "google/api/annotations.proto";
+
+service AuthService {
+  rpc SocialLogin(SocialLoginRequest) returns (TokenPairResponse) {
+    option (google.api.http) = {
+      post: "/v1/auth/login/social"
+      body: "*"
+    };
+  }
+
+  rpc GuestLogin(GuestLoginRequest) returns (TokenPairResponse) {
+    option (google.api.http) = {
+      post: "/v1/auth/login/guest"
+      body: "*"
+    };
+  }
+
+  rpc RefreshToken(RefreshTokenRequest) returns (TokenPairResponse) {
+    option (google.api.http) = {
+      post: "/v1/auth/refresh"
+      body: "*"
+    };
+  }
+
+  rpc Logout(LogoutRequest) returns (LogoutResponse) {
+    option (google.api.http) = {
+      post: "/v1/auth/logout"
+      body: "*"
+    };
+  }
+}
+
+message SocialLoginRequest {
+  string provider = 1; // "google" | "apple"
+  string token = 2;
+}
+
+message GuestLoginRequest {
+  string device_id = 1;
+}
+
+message RefreshTokenRequest {
+  string refresh_token = 1;
+}
+
+message LogoutRequest {}
+
+message TokenPairResponse {
+  string access_token = 1;
+  string refresh_token = 2;
+  int64 expires_in = 3;
+}
+
+message LogoutResponse {}

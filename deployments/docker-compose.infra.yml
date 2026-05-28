@@ -1,0 +1,64 @@
+# deployments/docker-compose.infra.yml
+# 로컬 개발 인프라: PostgreSQL, Redis, NATS
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: game-platform-postgres
+    ports:
+      - "51312:5432"
+    environment:
+      POSTGRES_USER: game_platform
+      POSTGRES_PASSWORD: game_platform_dev
+      POSTGRES_DB: game_platform
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U game_platform -d game_platform"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - game-platform-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: game-platform-redis
+    ports:
+      - "51313:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - game-platform-network
+
+  nats:
+    image: nats:2.10-alpine
+    container_name: game-platform-nats
+    ports:
+      - "51314:4222"   # 클라이언트 접속
+      - "51315:8222"   # HTTP 모니터링
+    command: "--jetstream --store_dir /data --http_port 8222"
+    volumes:
+      - natsdata:/data
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8222/healthz"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - game-platform-network
+
+volumes:
+  pgdata:
+  redisdata:
+  natsdata:
+
+networks:
+  game-platform-network:
+    driver: bridge

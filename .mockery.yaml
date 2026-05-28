@@ -1,0 +1,23 @@
+with-expecter: true
+dir: "internal/testutil/mock"
+outpkg: "mock"
+packages:
+  github.com/lagneid/game-platform/internal/domain/repository:
+    interfaces:
+      AuthRepository:
+      TokenRepository:
+      PushTokenRepository:
+      PushTemplateRepository:
+      PushScheduleRepository:
+      CouponRepository:
+      CouponUsageRepository:
+      LeaderboardRepository:
+      LeaderboardRankingRepository:
+      GameRepository:
+      AnalyticsRepository:
+  github.com/lagneid/game-platform/internal/infrastructure/push:
+    interfaces:
+      Sender:
+  github.com/lagneid/game-platform/internal/domain/service:
+    interfaces:
+      SocialAuthProvider:

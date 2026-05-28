@@ -1,0 +1,146 @@
+# deployments/docker-compose.yml
+# 프로덕션 통합 Docker Compose: API + Admin Web + Infrastructure
+#
+# 사용법:
+#   docker compose -f deployments/docker-compose.yml up -d
+#
+# 환경변수 설정:
+#   .env 파일에 민감 정보를 설정하거나 export로 주입
+
+services:
+  # --- Infrastructure ---
+  postgres:
+    image: postgres:16-alpine
+    container_name: game-platform-postgres
+    restart: unless-stopped
+    ports:
+      - "${DB_PORT:-51312}:5432"
+    environment:
+      POSTGRES_USER: ${DB_USER:-game_platform}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+      POSTGRES_DB: ${DB_NAME:-game_platform}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-game_platform} -d ${DB_NAME:-game_platform}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - game-platform-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: game-platform-redis
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT:-51313}:6379"
+    command: >
+      redis-server
+      --appendonly yes
+      --requirepass ${REDIS_PASSWORD:-}
+      --maxmemory 256mb
+      --maxmemory-policy allkeys-lru
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - game-platform-network
+
+  nats:
+    image: nats:2.10-alpine
+    container_name: game-platform-nats
+    restart: unless-stopped
+    ports:
+      - "${NATS_PORT:-51314}:4222"
+      - "51315:8222"
+    command: "--jetstream --store_dir /data --http_port 8222"
+    volumes:
+      - natsdata:/data
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8222/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - game-platform-network
+
+  # --- Application ---
+  api:
+    image: ${API_IMAGE:-ghcr.io/lagneid/game-platform/api:latest}
+    container_name: game-platform-api
+    restart: unless-stopped
+    ports:
+      - "${API_PORT:-51311}:51311"
+      - "${METRICS_PORT:-51317}:51317"
+    environment:
+      # Server
+      GAMEPLATFORM_SERVER_HOST: "0.0.0.0"
+      GAMEPLATFORM_SERVER_PORT: 51311
+      GAMEPLATFORM_SERVER_MODE: "release"
+      # Database
+      GAMEPLATFORM_DATABASE_HOST: postgres
+      GAMEPLATFORM_DATABASE_PORT: 5432
+      GAMEPLATFORM_DATABASE_USER: ${DB_USER:-game_platform}
+      GAMEPLATFORM_DATABASE_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+      GAMEPLATFORM_DATABASE_NAME: ${DB_NAME:-game_platform}
+      GAMEPLATFORM_DATABASE_SSL_MODE: disable
+      # Redis
+      GAMEPLATFORM_REDIS_HOST: redis
+      GAMEPLATFORM_REDIS_PORT: 6379
+      GAMEPLATFORM_REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      # NATS
+      GAMEPLATFORM_NATS_URL: "nats://nats:4222"
+      # Auth
+      GAMEPLATFORM_AUTH_JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      GAMEPLATFORM_ADMIN_JWT_SECRET: ${ADMIN_JWT_SECRET:?ADMIN_JWT_SECRET is required}
+      # Observability
+      GAMEPLATFORM_OBSERVABILITY_LOG_LEVEL: "info"
+      GAMEPLATFORM_OBSERVABILITY_LOG_FORMAT: "json"
+      GAMEPLATFORM_OBSERVABILITY_METRICS_ENABLED: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      nats:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:51311/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    networks:
+      - game-platform-network
+
+  admin-web:
+    image: ${ADMIN_WEB_IMAGE:-ghcr.io/lagneid/game-platform/admin-web:latest}
+    container_name: game-platform-admin-web
+    restart: unless-stopped
+    ports:
+      - "${ADMIN_WEB_PORT:-51320}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:80/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      - game-platform-network
+
+volumes:
+  pgdata:
+  redisdata:
+  natsdata:
+
+networks:
+  game-platform-network:
+    driver: bridge

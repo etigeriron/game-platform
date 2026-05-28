@@ -1,0 +1,166 @@
+# .github/workflows/ci.yml
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  # deploy.yml에서 재사용 가능하도록 workflow_call 추가
+  workflow_call:
+
+# 동일 PR에 새 push가 오면 이전 실행 취소
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GO_VERSION: "1.25"
+  NODE_VERSION: "22"
+
+jobs:
+  # ============================================================
+  # Job 1: Go 백엔드 Lint
+  # ============================================================
+  go-lint:
+    name: Go Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+
+      - name: Run golangci-lint
+        uses: golangci/golangci-lint-action@v6
+        with:
+          version: latest
+          args: --timeout=5m
+
+  # ============================================================
+  # Job 2: Go 백엔드 Test
+  # ============================================================
+  go-test:
+    name: Go Test
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: game_platform
+          POSTGRES_PASSWORD: game_platform_test
+          POSTGRES_DB: game_platform_test
+        ports:
+          - 51312:5432
+        options: >-
+          --health-cmd "pg_isready -U game_platform -d game_platform_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 51313:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      GAMEPLATFORM_DATABASE_HOST: localhost
+      GAMEPLATFORM_DATABASE_PORT: 51312
+      GAMEPLATFORM_DATABASE_USER: game_platform
+      GAMEPLATFORM_DATABASE_PASSWORD: game_platform_test
+      GAMEPLATFORM_DATABASE_NAME: game_platform_test
+      GAMEPLATFORM_DATABASE_SSL_MODE: disable
+      GAMEPLATFORM_REDIS_HOST: localhost
+      GAMEPLATFORM_REDIS_PORT: 51313
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+
+      - name: Download dependencies
+        run: go mod download
+
+      - name: Run tests
+        run: go test -v -race -coverprofile=coverage.out -covermode=atomic ./...
+
+      - name: Upload coverage
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage.out
+          retention-days: 7
+
+  # ============================================================
+  # Job 3: Go 백엔드 Build
+  # ============================================================
+  go-build:
+    name: Go Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+
+      - name: Download dependencies
+        run: go mod download
+
+      - name: Build API server
+        run: CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o bin/api ./cmd/api
+
+      - name: Verify binary
+        run: ls -lh bin/api
+
+  # ============================================================
+  # Job 4: admin-web 프론트엔드 Lint + Build
+  # ============================================================
+  admin-web:
+    name: Admin Web (Lint + Build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: admin-web
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: admin-web/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript check
+        run: npx tsc -b --noEmit
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Verify build output
+        run: ls -lh dist/

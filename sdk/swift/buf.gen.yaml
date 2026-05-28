@@ -1,0 +1,12 @@
+version: v2
+plugins:
+  - local: protoc-gen-swift
+    out: Sources/Generated
+    opt:
+      - Visibility=Public
+  - local: protoc-gen-grpc-swift
+    out: Sources/Generated
+    opt:
+      - Visibility=Public
+      - Client=true
+      - Server=false

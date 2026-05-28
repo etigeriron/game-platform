@@ -1,0 +1,716 @@
+syntax = "proto3";
+
+package admin.v1;
+
+option go_package = "github.com/lagneid/game-platform/gen/go/admin/v1;adminv1";
+option csharp_namespace = "GamePlatform.Proto.Admin.V1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+import "game/v1/game.proto";
+
+service AdminService {
+  // Admin Auth
+  rpc Login(AdminLoginRequest) returns (AdminLoginResponse) {
+    option (google.api.http) = { post: "/v1/admin/auth/login" body: "*" };
+  }
+
+  // Admin CRUD (super_admin)
+  rpc ListAdmins(ListAdminsRequest) returns (ListAdminsResponse) {
+    option (google.api.http) = { get: "/v1/admin/admins" };
+  }
+  rpc CreateAdmin(CreateAdminRequest) returns (Admin) {
+    option (google.api.http) = { post: "/v1/admin/admins" body: "*" };
+  }
+  rpc GetAdmin(GetAdminRequest) returns (Admin) {
+    option (google.api.http) = { get: "/v1/admin/admins/{id}" };
+  }
+  rpc UpdateAdmin(UpdateAdminRequest) returns (Admin) {
+    option (google.api.http) = { patch: "/v1/admin/admins/{id}" body: "*" };
+  }
+  rpc DeleteAdmin(DeleteAdminRequest) returns (AdminDeleteResponse) {
+    option (google.api.http) = { delete: "/v1/admin/admins/{id}" };
+  }
+
+  // Game Management
+  rpc ListGames(ListGamesRequest) returns (ListGamesResponse) {
+    option (google.api.http) = { get: "/v1/admin/games" };
+  }
+  rpc GetGame(GetGameRequest) returns (Game) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}" };
+  }
+  rpc CreateGame(CreateGameRequest) returns (Game) {
+    option (google.api.http) = { post: "/v1/admin/games" body: "*" };
+  }
+  rpc UpdateGame(UpdateGameRequest) returns (Game) {
+    option (google.api.http) = { patch: "/v1/admin/games/{game_id}" body: "*" };
+  }
+
+  // Audit Logs
+  rpc ListAuditLogs(ListAuditLogsRequest) returns (ListAuditLogsResponse) {
+    option (google.api.http) = { get: "/v1/admin/audit-logs" };
+  }
+  rpc GetAuditLog(GetAuditLogRequest) returns (AuditLog) {
+    option (google.api.http) = { get: "/v1/admin/audit-logs/{id}" };
+  }
+
+  // Banner Management
+  rpc AdminListBanners(AdminListBannersRequest) returns (game.v1.ListBannersResponse) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}/banners" };
+  }
+  rpc AdminCreateBanner(AdminCreateBannerRequest) returns (game.v1.Banner) {
+    option (google.api.http) = { post: "/v1/admin/games/{game_id}/banners" body: "*" };
+  }
+  rpc AdminGetBanner(AdminGetBannerRequest) returns (game.v1.Banner) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}/banners/{id}" };
+  }
+  rpc AdminUpdateBanner(AdminUpdateBannerRequest) returns (game.v1.Banner) {
+    option (google.api.http) = { patch: "/v1/admin/games/{game_id}/banners/{id}" body: "*" };
+  }
+  rpc AdminDeleteBanner(AdminDeleteBannerRequest) returns (AdminDeleteResponse) {
+    option (google.api.http) = { delete: "/v1/admin/games/{game_id}/banners/{id}" };
+  }
+
+  // Event Management
+  rpc AdminListEvents(AdminListEventsRequest) returns (game.v1.ListEventsResponse) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}/events" };
+  }
+  rpc AdminCreateEvent(AdminCreateEventRequest) returns (game.v1.Event) {
+    option (google.api.http) = { post: "/v1/admin/games/{game_id}/events" body: "*" };
+  }
+  rpc AdminGetEvent(AdminGetEventRequest) returns (game.v1.Event) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}/events/{id}" };
+  }
+  rpc AdminUpdateEvent(AdminUpdateEventRequest) returns (game.v1.Event) {
+    option (google.api.http) = { patch: "/v1/admin/games/{game_id}/events/{id}" body: "*" };
+  }
+  rpc AdminDeleteEvent(AdminDeleteEventRequest) returns (AdminDeleteResponse) {
+    option (google.api.http) = { delete: "/v1/admin/games/{game_id}/events/{id}" };
+  }
+
+  // Maintenance Management
+  rpc AdminListMaintenances(AdminListMaintenancesRequest) returns (AdminListMaintenancesResponse) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}/maintenances" };
+  }
+  rpc AdminCreateMaintenance(AdminCreateMaintenanceRequest) returns (game.v1.Maintenance) {
+    option (google.api.http) = { post: "/v1/admin/games/{game_id}/maintenances" body: "*" };
+  }
+  rpc AdminGetMaintenance(AdminGetMaintenanceRequest) returns (game.v1.Maintenance) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}/maintenances/{id}" };
+  }
+  rpc AdminUpdateMaintenance(AdminUpdateMaintenanceRequest) returns (game.v1.Maintenance) {
+    option (google.api.http) = { patch: "/v1/admin/games/{game_id}/maintenances/{id}" body: "*" };
+  }
+
+  // App Version Management
+  rpc AdminListAppVersions(AdminListAppVersionsRequest) returns (AdminListAppVersionsResponse) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}/versions" };
+  }
+  rpc AdminCreateOrUpdateAppVersion(AdminCreateOrUpdateAppVersionRequest) returns (game.v1.AppVersion) {
+    option (google.api.http) = { put: "/v1/admin/games/{game_id}/versions" body: "*" };
+  }
+
+  // Push Management
+  rpc AdminSendPush(AdminSendPushRequest) returns (game.v1.PushSchedule) {
+    option (google.api.http) = { post: "/v1/admin/games/{game_id}/push/send" body: "*" };
+  }
+  rpc AdminListSchedules(AdminListSchedulesRequest) returns (AdminListSchedulesResponse) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}/push/schedules" };
+  }
+  rpc AdminCreateSchedule(AdminCreateScheduleRequest) returns (game.v1.PushSchedule) {
+    option (google.api.http) = { post: "/v1/admin/games/{game_id}/push/schedules" body: "*" };
+  }
+  rpc AdminGetSchedule(AdminGetScheduleRequest) returns (game.v1.PushSchedule) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}/push/schedules/{id}" };
+  }
+  rpc AdminCancelSchedule(AdminCancelScheduleRequest) returns (AdminDeleteResponse) {
+    option (google.api.http) = { delete: "/v1/admin/games/{game_id}/push/schedules/{id}" };
+  }
+
+  // Push Template Management
+  rpc AdminListTemplates(AdminListTemplatesRequest) returns (AdminListTemplatesResponse) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}/push/templates" };
+  }
+  rpc AdminCreateTemplate(AdminCreateTemplateRequest) returns (game.v1.PushTemplate) {
+    option (google.api.http) = { post: "/v1/admin/games/{game_id}/push/templates" body: "*" };
+  }
+  rpc AdminGetTemplate(AdminGetTemplateRequest) returns (game.v1.PushTemplate) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}/push/templates/{id}" };
+  }
+  rpc AdminUpdateTemplate(AdminUpdateTemplateRequest) returns (game.v1.PushTemplate) {
+    option (google.api.http) = { patch: "/v1/admin/games/{game_id}/push/templates/{id}" body: "*" };
+  }
+  rpc AdminDeleteTemplate(AdminDeleteTemplateRequest) returns (AdminDeleteResponse) {
+    option (google.api.http) = { delete: "/v1/admin/games/{game_id}/push/templates/{id}" };
+  }
+
+  // Product Management
+  rpc AdminListProducts(AdminListProductsRequest) returns (game.v1.ListProductsResponse) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}/products" };
+  }
+  rpc AdminCreateProduct(AdminCreateProductRequest) returns (game.v1.Product) {
+    option (google.api.http) = { post: "/v1/admin/games/{game_id}/products" body: "*" };
+  }
+  rpc AdminUpdateProduct(AdminUpdateProductRequest) returns (game.v1.Product) {
+    option (google.api.http) = { patch: "/v1/admin/games/{game_id}/products/{id}" body: "*" };
+  }
+
+  // Payment Management
+  rpc AdminListPayments(AdminListPaymentsRequest) returns (game.v1.ListPaymentsResponse) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}/payments" };
+  }
+  rpc AdminRefund(AdminRefundRequest) returns (game.v1.Payment) {
+    option (google.api.http) = { post: "/v1/admin/games/{game_id}/payments/{id}/refund" body: "*" };
+  }
+
+  // Statistics
+  rpc AdminGetOverview(AdminGetOverviewRequest) returns (StatsOverviewResponse) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}/stats/overview" };
+  }
+  rpc AdminGetRetention(AdminGetRetentionRequest) returns (RetentionResponse) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}/stats/retention" };
+  }
+  rpc AdminGetRevenue(AdminGetRevenueRequest) returns (RevenueResponse) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}/stats/revenue" };
+  }
+  rpc AdminGetEventStats(AdminGetEventStatsRequest) returns (EventStatsResponse) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}/stats/events" };
+  }
+
+  // Mail Management
+  rpc AdminListMails(AdminListMailsRequest) returns (game.v1.ListMailsResponse) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}/mails" };
+  }
+  rpc AdminSendMail(AdminSendMailRequest) returns (game.v1.MailMessage) {
+    option (google.api.http) = { post: "/v1/admin/games/{game_id}/mails" body: "*" };
+  }
+  rpc AdminGetMail(AdminGetMailRequest) returns (game.v1.MailMessage) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}/mails/{id}" };
+  }
+
+  // Coupon Management
+  rpc AdminListCoupons(AdminListCouponsRequest) returns (AdminListCouponsResponse) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}/coupons" };
+  }
+  rpc AdminCreateCoupon(AdminCreateCouponRequest) returns (game.v1.Coupon) {
+    option (google.api.http) = { post: "/v1/admin/games/{game_id}/coupons" body: "*" };
+  }
+  rpc AdminGetCoupon(AdminGetCouponRequest) returns (game.v1.Coupon) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}/coupons/{id}" };
+  }
+  rpc AdminUpdateCoupon(AdminUpdateCouponRequest) returns (game.v1.Coupon) {
+    option (google.api.http) = { patch: "/v1/admin/games/{game_id}/coupons/{id}" body: "*" };
+  }
+  rpc AdminDeleteCoupon(AdminDeleteCouponRequest) returns (AdminDeleteResponse) {
+    option (google.api.http) = { delete: "/v1/admin/games/{game_id}/coupons/{id}" };
+  }
+
+  // Leaderboard Management
+  rpc AdminListLeaderboards(AdminListLeaderboardsRequest) returns (AdminListLeaderboardsResponse) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}/leaderboards" };
+  }
+  rpc AdminCreateLeaderboard(AdminCreateLeaderboardRequest) returns (game.v1.Leaderboard) {
+    option (google.api.http) = { post: "/v1/admin/games/{game_id}/leaderboards" body: "*" };
+  }
+  rpc AdminGetLeaderboard(AdminGetLeaderboardRequest) returns (game.v1.Leaderboard) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}/leaderboards/{id}" };
+  }
+  rpc AdminUpdateLeaderboard(AdminUpdateLeaderboardRequest) returns (game.v1.Leaderboard) {
+    option (google.api.http) = { patch: "/v1/admin/games/{game_id}/leaderboards/{id}" body: "*" };
+  }
+  rpc AdminDeleteLeaderboard(AdminDeleteLeaderboardRequest) returns (AdminDeleteResponse) {
+    option (google.api.http) = { delete: "/v1/admin/games/{game_id}/leaderboards/{id}" };
+  }
+  rpc AdminResetLeaderboard(AdminResetLeaderboardRequest) returns (AdminDeleteResponse) {
+    option (google.api.http) = { post: "/v1/admin/games/{game_id}/leaderboards/{id}/reset" body: "*" };
+  }
+
+  // Remote Config Management
+  rpc AdminListConfigs(AdminListConfigsRequest) returns (AdminListConfigsResponse) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}/configs" };
+  }
+  rpc AdminCreateConfig(AdminCreateConfigRequest) returns (game.v1.RemoteConfig) {
+    option (google.api.http) = { post: "/v1/admin/games/{game_id}/configs" body: "*" };
+  }
+  rpc AdminGetConfig(AdminGetConfigRequest) returns (game.v1.RemoteConfig) {
+    option (google.api.http) = { get: "/v1/admin/games/{game_id}/configs/{id}" };
+  }
+  rpc AdminUpdateConfig(AdminUpdateConfigRequest) returns (game.v1.RemoteConfig) {
+    option (google.api.http) = { patch: "/v1/admin/games/{game_id}/configs/{id}" body: "*" };
+  }
+  rpc AdminDeleteConfig(AdminDeleteConfigRequest) returns (AdminDeleteResponse) {
+    option (google.api.http) = { delete: "/v1/admin/games/{game_id}/configs/{id}" };
+  }
+}
+
+// ===== Admin Entity Messages =====
+
+message Admin {
+  string id = 1;
+  string email = 2;
+  string name = 3;
+  string role = 4;
+  repeated string game_scopes = 5;
+  string status = 6;
+  google.protobuf.Timestamp created_at = 7;
+  google.protobuf.Timestamp updated_at = 8;
+}
+
+message Game {
+  string id = 1;
+  string name = 2;
+  string package_name = 3;
+  string api_key = 4;
+  string api_secret = 5;
+  string status = 6;
+  google.protobuf.Struct settings = 7;
+  google.protobuf.Timestamp created_at = 8;
+  google.protobuf.Timestamp updated_at = 9;
+}
+
+message AuditLog {
+  string id = 1;
+  string admin_id = 2;
+  string admin_email = 3;
+  string admin_name = 4;
+  string action = 5;
+  string resource_type = 6;
+  string resource_id = 7;
+  google.protobuf.Struct details = 8;
+  string ip_address = 9;
+  string http_method = 10;
+  string request_path = 11;
+  int32 status_code = 12;
+  google.protobuf.Timestamp created_at = 13;
+}
+
+// Stats response messages
+message DailyStats {
+  string date = 1;
+  int64 dau = 2;
+  double revenue = 3;
+}
+
+message StatsOverviewSummary {
+  string game_id = 1;
+  string date = 2;
+  int64 dau = 3;
+  int64 mau = 4;
+  int64 new_users = 5;
+  double total_revenue = 6;
+  int64 paying_users = 7;
+  double arpu = 8;
+  double arppu = 9;
+}
+
+message StatsOverviewResponse {
+  StatsOverviewSummary summary = 1;
+  repeated DailyStats daily = 2;
+}
+
+message RetentionCohort {
+  string cohort_date = 1;
+  int64 cohort_size = 2;
+  double d1 = 3;
+  double d3 = 4;
+  double d7 = 5;
+  double d14 = 6;
+  double d30 = 7;
+}
+
+message RetentionResponse {
+  repeated RetentionCohort cohorts = 1;
+}
+
+message RevenueDaily {
+  string date = 1;
+  double revenue = 2;
+  int64 transactions = 3;
+  int64 paying_users = 4;
+  double arpu = 5;
+  double arppu = 6;
+}
+
+message RevenueResponse {
+  repeated RevenueDaily daily = 1;
+  double total_revenue = 2;
+  double avg_arpu = 3;
+  double avg_arppu = 4;
+}
+
+message EventStats {
+  string event_name = 1;
+  int64 total_count = 2;
+  int64 unique_users = 3;
+}
+
+message EventStatsResponse {
+  repeated EventStats events = 1;
+}
+
+// ===== Generic Delete Response =====
+message AdminDeleteResponse {}
+
+// ===== Request Messages =====
+
+// Admin Auth
+message AdminLoginRequest {
+  string email = 1;
+  string password = 2;
+}
+
+message AdminTokenPair {
+  string access_token = 1;
+  string refresh_token = 2;
+  int64 expires_in = 3;
+}
+
+message AdminLoginResponse {
+  AdminTokenPair token = 1;
+  Admin admin = 2;
+}
+
+// Admin CRUD
+message ListAdminsRequest {}
+message ListAdminsResponse { repeated Admin admins = 1; }
+message CreateAdminRequest {
+  string email = 1;
+  string password = 2;
+  string name = 3;
+  string role = 4;
+  repeated string game_scopes = 5;
+}
+message GetAdminRequest { string id = 1; }
+message UpdateAdminRequest {
+  string id = 1;
+  optional string name = 2;
+  optional string role = 3;
+  repeated string game_scopes = 4;
+  optional string status = 5;
+  optional string password = 6;
+}
+message DeleteAdminRequest { string id = 1; }
+
+// Game Management
+message ListGamesRequest {}
+message ListGamesResponse { repeated Game games = 1; }
+message GetGameRequest { string game_id = 1; }
+message CreateGameRequest {
+  string name = 1;
+  string package_name = 2;
+  google.protobuf.Struct settings = 3;
+}
+message UpdateGameRequest {
+  string game_id = 1;
+  optional string name = 2;
+  optional string package_name = 3;
+  optional string status = 4;
+  google.protobuf.Struct settings = 5;
+}
+
+// Audit Logs
+message ListAuditLogsRequest {
+  int32 limit = 1;
+  string admin_id = 2;
+  string search = 3;
+}
+message ListAuditLogsResponse { repeated AuditLog audit_logs = 1; }
+message GetAuditLogRequest { string id = 1; }
+
+// Banner Management
+message AdminListBannersRequest { string game_id = 1; }
+message AdminCreateBannerRequest {
+  string game_id = 1;
+  string title = 2;
+  string image_url = 3;
+  string link_url = 4;
+  string link_type = 5;
+  string position = 6;
+  int32 priority = 7;
+  bool is_rolling = 8;
+  string platform = 9;
+  string start_at = 10;
+  string end_at = 11;
+}
+message AdminGetBannerRequest { string game_id = 1; string id = 2; }
+message AdminUpdateBannerRequest {
+  string game_id = 1;
+  string id = 2;
+  optional string title = 3;
+  optional string image_url = 4;
+  optional string link_url = 5;
+  optional string link_type = 6;
+  optional string position = 7;
+  optional int32 priority = 8;
+  optional bool is_rolling = 9;
+  optional string platform = 10;
+  optional string start_at = 11;
+  optional string end_at = 12;
+  optional string status = 13;
+}
+message AdminDeleteBannerRequest { string game_id = 1; string id = 2; }
+
+// Event Management
+message AdminListEventsRequest { string game_id = 1; }
+message AdminCreateEventRequest {
+  string game_id = 1;
+  string title = 2;
+  string description = 3;
+  string event_type = 4;
+  string image_url = 5;
+  google.protobuf.Struct rewards = 6;
+  google.protobuf.Struct conditions = 7;
+  optional int32 max_participants = 8;
+  string start_at = 9;
+  string end_at = 10;
+}
+message AdminGetEventRequest { string game_id = 1; string id = 2; }
+message AdminUpdateEventRequest {
+  string game_id = 1;
+  string id = 2;
+  optional string title = 3;
+  optional string description = 4;
+  optional string event_type = 5;
+  optional string image_url = 6;
+  google.protobuf.Struct rewards = 7;
+  google.protobuf.Struct conditions = 8;
+  optional int32 max_participants = 9;
+  optional string start_at = 10;
+  optional string end_at = 11;
+  optional string status = 12;
+}
+message AdminDeleteEventRequest { string game_id = 1; string id = 2; }
+
+// Maintenance Management
+message AdminListMaintenancesRequest { string game_id = 1; }
+message AdminListMaintenancesResponse { repeated game.v1.Maintenance maintenances = 1; }
+message AdminCreateMaintenanceRequest {
+  string game_id = 1;
+  map<string, string> title = 2;
+  map<string, string> message = 3;
+  string start_at = 4;
+  string end_at = 5;
+  bool is_emergency = 6;
+  repeated string whitelist_ips = 7;
+  repeated string whitelist_users = 8;
+}
+message AdminGetMaintenanceRequest { string game_id = 1; string id = 2; }
+message AdminUpdateMaintenanceRequest {
+  string game_id = 1;
+  string id = 2;
+  map<string, string> title = 3;
+  map<string, string> message = 4;
+  optional string start_at = 5;
+  optional string end_at = 6;
+  optional bool is_emergency = 7;
+  repeated string whitelist_ips = 8;
+  repeated string whitelist_users = 9;
+  optional string status = 10;
+}
+
+// App Version Management
+message AdminListAppVersionsRequest { string game_id = 1; }
+message AdminListAppVersionsResponse { repeated game.v1.AppVersion versions = 1; }
+message AdminCreateOrUpdateAppVersionRequest {
+  string game_id = 1;
+  string platform = 2;
+  string version = 3;
+  string min_version = 4;
+  string store_url = 5;
+  string release_note = 6;
+}
+
+// Push Management
+message AdminSendPushRequest {
+  string game_id = 1;
+  string target_type = 2;
+  google.protobuf.Struct target_value = 3;
+  string title = 4;
+  string body = 5;
+  google.protobuf.Struct data = 6;
+}
+message AdminListSchedulesRequest { string game_id = 1; }
+message AdminListSchedulesResponse { repeated game.v1.PushSchedule schedules = 1; }
+message AdminCreateScheduleRequest {
+  string game_id = 1;
+  optional string template_id = 2;
+  string title = 3;
+  string body = 4;
+  string target_type = 5;
+  google.protobuf.Struct target_value = 6;
+  string scheduled_at = 7;
+}
+message AdminGetScheduleRequest { string game_id = 1; string id = 2; }
+message AdminCancelScheduleRequest { string game_id = 1; string id = 2; }
+
+// Push Template Management
+message AdminListTemplatesRequest { string game_id = 1; }
+message AdminListTemplatesResponse { repeated game.v1.PushTemplate templates = 1; }
+message AdminCreateTemplateRequest {
+  string game_id = 1;
+  string name = 2;
+  string title = 3;
+  string body = 4;
+  google.protobuf.Struct data = 5;
+}
+message AdminGetTemplateRequest { string game_id = 1; string id = 2; }
+message AdminUpdateTemplateRequest {
+  string game_id = 1;
+  string id = 2;
+  optional string name = 3;
+  optional string title = 4;
+  optional string body = 5;
+  google.protobuf.Struct data = 6;
+}
+message AdminDeleteTemplateRequest { string game_id = 1; string id = 2; }
+
+// Product Management
+message AdminListProductsRequest { string game_id = 1; }
+message AdminCreateProductRequest {
+  string game_id = 1;
+  string name = 2;
+  string description = 3;
+  string product_type = 4;
+  string store_product_id = 5;
+  double price = 6;
+  string currency = 7;
+  google.protobuf.Struct rewards = 8;
+  int32 sort_order = 9;
+}
+message AdminUpdateProductRequest {
+  string game_id = 1;
+  string id = 2;
+  optional string name = 3;
+  optional string description = 4;
+  optional string product_type = 5;
+  optional string store_product_id = 6;
+  optional double price = 7;
+  optional string currency = 8;
+  google.protobuf.Struct rewards = 9;
+  optional bool is_active = 10;
+  optional int32 sort_order = 11;
+}
+
+// Payment Management
+message AdminListPaymentsRequest { string game_id = 1; }
+message AdminRefundRequest {
+  string game_id = 1;
+  string id = 2;
+  string reason = 3;
+}
+
+// Statistics
+message AdminGetOverviewRequest {
+  string game_id = 1;
+  string start_date = 2;
+  string end_date = 3;
+}
+message AdminGetRetentionRequest {
+  string game_id = 1;
+  string start_date = 2;
+  string end_date = 3;
+}
+message AdminGetRevenueRequest {
+  string game_id = 1;
+  string start_date = 2;
+  string end_date = 3;
+}
+message AdminGetEventStatsRequest {
+  string game_id = 1;
+  string start_date = 2;
+  string end_date = 3;
+}
+
+// Mail Management
+message AdminListMailsRequest { string game_id = 1; }
+message AdminSendMailRequest {
+  string game_id = 1;
+  string sender_type = 2;
+  string target_type = 3;
+  google.protobuf.Struct target_value = 4;
+  string title = 5;
+  string body = 6;
+  repeated google.protobuf.Struct attachments = 7;
+  optional string expires_at = 8;
+}
+message AdminGetMailRequest { string game_id = 1; string id = 2; }
+
+// Coupon Management
+message AdminListCouponsRequest { string game_id = 1; }
+message AdminListCouponsResponse { repeated game.v1.Coupon coupons = 1; }
+message AdminCreateCouponRequest {
+  string game_id = 1;
+  string code = 2;
+  string coupon_type = 3;
+  repeated google.protobuf.Struct rewards = 4;
+  int32 max_uses = 5;
+  google.protobuf.Struct conditions = 6;
+  string start_at = 7;
+  string end_at = 8;
+}
+message AdminGetCouponRequest { string game_id = 1; string id = 2; }
+message AdminUpdateCouponRequest {
+  string game_id = 1;
+  string id = 2;
+  repeated google.protobuf.Struct rewards = 3;
+  optional int32 max_uses = 4;
+  google.protobuf.Struct conditions = 5;
+  optional string start_at = 6;
+  optional string end_at = 7;
+  optional string status = 8;
+}
+message AdminDeleteCouponRequest { string game_id = 1; string id = 2; }
+
+// Leaderboard Management
+message AdminListLeaderboardsRequest { string game_id = 1; }
+message AdminListLeaderboardsResponse { repeated game.v1.Leaderboard leaderboards = 1; }
+message AdminCreateLeaderboardRequest {
+  string game_id = 1;
+  string name = 2;
+  string display_name = 3;
+  string sort_order = 4;
+  string reset_schedule = 5;
+  optional string season_start = 6;
+  optional string season_end = 7;
+  int32 max_entries = 8;
+  google.protobuf.Struct metadata = 9;
+}
+message AdminGetLeaderboardRequest { string game_id = 1; string id = 2; }
+message AdminUpdateLeaderboardRequest {
+  string game_id = 1;
+  string id = 2;
+  optional string display_name = 3;
+  optional string sort_order = 4;
+  optional string reset_schedule = 5;
+  optional string season_start = 6;
+  optional string season_end = 7;
+  optional int32 max_entries = 8;
+  google.protobuf.Struct metadata = 9;
+  optional string status = 10;
+}
+message AdminDeleteLeaderboardRequest { string game_id = 1; string id = 2; }
+message AdminResetLeaderboardRequest { string game_id = 1; string id = 2; }
+
+// Remote Config Management
+message AdminListConfigsRequest { string game_id = 1; }
+message AdminListConfigsResponse { repeated game.v1.RemoteConfig configs = 1; }
+message AdminCreateConfigRequest {
+  string game_id = 1;
+  string key = 2;
+  google.protobuf.Value value = 3;
+  string value_type = 4;
+  string description = 5;
+  google.protobuf.Struct conditions = 6;
+}
+message AdminGetConfigRequest { string game_id = 1; string id = 2; }
+message AdminUpdateConfigRequest {
+  string game_id = 1;
+  string id = 2;
+  google.protobuf.Value value = 3;
+  optional string value_type = 4;
+  optional string description = 5;
+  google.protobuf.Struct conditions = 6;
+  optional string status = 7;
+}
+message AdminDeleteConfigRequest { string game_id = 1; string id = 2; }

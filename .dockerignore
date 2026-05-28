@@ -1,0 +1,62 @@
+# Git
+.git
+.gitignore
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Dependencies (빌드 시 다시 다운로드)
+admin-web/node_modules/
+
+# Test / Coverage
+coverage.out
+coverage.html
+*.test
+
+# Binaries (로컬 빌드 결과물)
+bin/
+
+# Docs / Plans
+*.md
+!README.md
+# docs/ 디렉토리: Go Swagger 코드(docs.go, swagger.json, swagger.yaml)가
+# cmd/api/main.go에서 import되므로 Docker 빌드 컨텍스트에 포함되어야 함
+
+# Environment
+.env
+.env.local
+
+# Docker volumes (local)
+pgdata/
+redisdata/
+natsdata/
+
+# Generated swagger (CI에서 재생성)
+api/swagger/
+
+# Claude agent files
+.claude/
+codeplan.md
+research.md
+qa.md
+
+# Deployment files (대부분 불필요하지만 nginx.conf는 유지)
+deployments/docker-compose*.yml
+deployments/k8s/
+deployments/grafana/
+deployments/prometheus/
+deployments/seed/
+deployments/docker/Dockerfile*
+
+# Temporary
+tmp/
+
+# GitHub Actions
+.github/

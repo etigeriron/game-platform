@@ -1,0 +1,373 @@
+syntax = "proto3";
+
+package game.v1;
+
+option go_package = "github.com/lagneid/game-platform/gen/go/game/v1;gamev1";
+option csharp_namespace = "GamePlatform.Proto.Game.V1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+
+service GameService {
+  // Game Init
+  rpc GameInit(GameInitRequest) returns (GameInitResponse) {
+    option (google.api.http) = { get: "/v1/games/{game_id}/init" };
+  }
+  // Banners
+  rpc ListActiveBanners(ListActiveBannersRequest) returns (ListBannersResponse) {
+    option (google.api.http) = { get: "/v1/games/{game_id}/banners" };
+  }
+  rpc RecordBannerClick(RecordBannerClickRequest) returns (RecordBannerClickResponse) {
+    option (google.api.http) = { post: "/v1/games/{game_id}/banners/{banner_id}/click" body: "*" };
+  }
+  // Events
+  rpc ListActiveEvents(ListActiveEventsRequest) returns (ListEventsResponse) {
+    option (google.api.http) = { get: "/v1/games/{game_id}/events" };
+  }
+  rpc ParticipateEvent(ParticipateEventRequest) returns (ParticipateEventResponse) {
+    option (google.api.http) = { post: "/v1/games/{game_id}/events/{event_id}/participate" body: "*" };
+  }
+  rpc ClaimEventReward(ClaimEventRewardRequest) returns (ClaimEventRewardResponse) {
+    option (google.api.http) = { post: "/v1/games/{game_id}/events/{event_id}/claim" body: "*" };
+  }
+  // Push Token
+  rpc RegisterPushToken(RegisterPushTokenRequest) returns (PushToken) {
+    option (google.api.http) = { post: "/v1/games/{game_id}/push/token" body: "*" };
+  }
+  rpc UnregisterPushToken(UnregisterPushTokenRequest) returns (UnregisterPushTokenResponse) {
+    option (google.api.http) = { delete: "/v1/games/{game_id}/push/token" };
+  }
+  // Products and Payments
+  rpc ListProducts(ListProductsRequest) returns (ListProductsResponse) {
+    option (google.api.http) = { get: "/v1/games/{game_id}/products" };
+  }
+  rpc VerifyReceipt(VerifyReceiptRequest) returns (Payment) {
+    option (google.api.http) = { post: "/v1/games/{game_id}/payments/verify" body: "*" };
+  }
+  rpc PaymentHistory(PaymentHistoryRequest) returns (ListPaymentsResponse) {
+    option (google.api.http) = { get: "/v1/games/{game_id}/payments/history" };
+  }
+  // Analytics
+  rpc TrackEvents(TrackEventsRequest) returns (TrackEventsResponse) {
+    option (google.api.http) = { post: "/v1/games/{game_id}/analytics/events" body: "*" };
+  }
+  // Mail
+  rpc ListMailbox(ListMailboxRequest) returns (ListMailsResponse) {
+    option (google.api.http) = { get: "/v1/games/{game_id}/mails" };
+  }
+  rpc ReadMail(ReadMailRequest) returns (ReadMailResponse) {
+    option (google.api.http) = { post: "/v1/games/{game_id}/mails/{mail_id}/read" body: "*" };
+  }
+  rpc ClaimMail(ClaimMailRequest) returns (MailMessage) {
+    option (google.api.http) = { post: "/v1/games/{game_id}/mails/{mail_id}/claim" body: "*" };
+  }
+  // Coupon
+  rpc RedeemCoupon(RedeemCouponRequest) returns (RedeemCouponResponse) {
+    option (google.api.http) = { post: "/v1/games/{game_id}/coupons/redeem" body: "*" };
+  }
+  // Leaderboard
+  rpc SubmitScore(SubmitScoreRequest) returns (SubmitScoreResponse) {
+    option (google.api.http) = { post: "/v1/games/{game_id}/leaderboards/{leaderboard_id}/score" body: "*" };
+  }
+  rpc GetRankings(GetRankingsRequest) returns (GetRankingsResponse) {
+    option (google.api.http) = { get: "/v1/games/{game_id}/leaderboards/{leaderboard_id}/rankings" };
+  }
+  rpc GetMyRank(GetMyRankRequest) returns (GetMyRankResponse) {
+    option (google.api.http) = { get: "/v1/games/{game_id}/leaderboards/{leaderboard_id}/me" };
+  }
+  // Remote Config
+  rpc GetClientConfigs(GetClientConfigsRequest) returns (ClientConfigResponse) {
+    option (google.api.http) = { get: "/v1/games/{game_id}/config" };
+  }
+}
+
+// ===== Shared Entity Messages (reused by admin.proto) =====
+
+message Maintenance {
+  string id = 1;
+  string game_id = 2;
+  map<string, string> title = 3;
+  map<string, string> message = 4;
+  google.protobuf.Timestamp start_at = 5;
+  google.protobuf.Timestamp end_at = 6;
+  bool is_emergency = 7;
+  repeated string whitelist_ips = 8;
+  repeated string whitelist_users = 9;
+  string status = 10;
+  google.protobuf.Timestamp created_at = 11;
+  google.protobuf.Timestamp updated_at = 12;
+}
+
+message AppVersion {
+  string id = 1;
+  string game_id = 2;
+  string platform = 3;
+  string version = 4;
+  string min_version = 5;
+  string store_url = 6;
+  string release_note = 7;
+  google.protobuf.Timestamp created_at = 8;
+  google.protobuf.Timestamp updated_at = 9;
+}
+
+message Banner {
+  string id = 1;
+  string game_id = 2;
+  string title = 3;
+  string image_url = 4;
+  string link_url = 5;
+  string link_type = 6;
+  string position = 7;
+  int32 priority = 8;
+  bool is_rolling = 9;
+  string platform = 10;
+  google.protobuf.Timestamp start_at = 11;
+  google.protobuf.Timestamp end_at = 12;
+  string status = 13;
+  int64 click_count = 14;
+  google.protobuf.Timestamp created_at = 15;
+  google.protobuf.Timestamp updated_at = 16;
+}
+
+message Event {
+  string id = 1;
+  string game_id = 2;
+  string title = 3;
+  string description = 4;
+  string event_type = 5;
+  string image_url = 6;
+  google.protobuf.Struct rewards = 7;
+  google.protobuf.Struct conditions = 8;
+  optional int32 max_participants = 9;
+  google.protobuf.Timestamp start_at = 10;
+  google.protobuf.Timestamp end_at = 11;
+  string status = 12;
+  google.protobuf.Timestamp created_at = 13;
+  google.protobuf.Timestamp updated_at = 14;
+}
+
+message EventParticipation {
+  string id = 1;
+  string event_id = 2;
+  string user_id = 3;
+  string game_id = 4;
+  google.protobuf.Struct progress = 5;
+  bool rewarded = 6;
+  optional google.protobuf.Timestamp rewarded_at = 7;
+  google.protobuf.Timestamp created_at = 8;
+  google.protobuf.Timestamp updated_at = 9;
+}
+
+message PushToken {
+  string id = 1;
+  string user_id = 2;
+  string game_id = 3;
+  string platform = 4;
+  string token = 5;
+  bool is_active = 6;
+  google.protobuf.Timestamp created_at = 7;
+  google.protobuf.Timestamp updated_at = 8;
+}
+
+message PushSchedule {
+  string id = 1;
+  string game_id = 2;
+  optional string template_id = 3;
+  string title = 4;
+  string body = 5;
+  string target_type = 6;
+  google.protobuf.Struct target_value = 7;
+  google.protobuf.Timestamp scheduled_at = 8;
+  optional google.protobuf.Timestamp sent_at = 9;
+  string status = 10;
+  int64 total_count = 11;
+  int64 success_count = 12;
+  int64 fail_count = 13;
+  google.protobuf.Timestamp created_at = 14;
+  google.protobuf.Timestamp updated_at = 15;
+}
+
+message PushTemplate {
+  string id = 1;
+  string game_id = 2;
+  string name = 3;
+  string title = 4;
+  string body = 5;
+  google.protobuf.Struct data = 6;
+  google.protobuf.Timestamp created_at = 7;
+  google.protobuf.Timestamp updated_at = 8;
+}
+
+message Product {
+  string id = 1;
+  string game_id = 2;
+  string name = 3;
+  string description = 4;
+  string product_type = 5;
+  string store_product_id = 6;
+  double price = 7;
+  string currency = 8;
+  google.protobuf.Struct rewards = 9;
+  bool is_active = 10;
+  int32 sort_order = 11;
+  google.protobuf.Timestamp created_at = 12;
+  google.protobuf.Timestamp updated_at = 13;
+}
+
+message Payment {
+  string id = 1;
+  string user_id = 2;
+  string game_id = 3;
+  string product_id = 4;
+  string store = 5;
+  string transaction_id = 6;
+  string receipt = 7;
+  double amount = 8;
+  string currency = 9;
+  string status = 10;
+  optional string refund_reason = 11;
+  optional google.protobuf.Timestamp verified_at = 12;
+  google.protobuf.Timestamp created_at = 13;
+  google.protobuf.Timestamp updated_at = 14;
+}
+
+message MailMessage {
+  string id = 1;
+  string game_id = 2;
+  string sender_type = 3;
+  string target_type = 4;
+  google.protobuf.Struct target_value = 5;
+  string title = 6;
+  string body = 7;
+  repeated google.protobuf.Struct attachments = 8;
+  optional google.protobuf.Timestamp expires_at = 9;
+  google.protobuf.Timestamp created_at = 10;
+  optional google.protobuf.Timestamp read_at = 11;
+  optional google.protobuf.Timestamp claimed_at = 12;
+}
+
+message Coupon {
+  string id = 1;
+  string game_id = 2;
+  string code = 3;
+  string coupon_type = 4;
+  repeated google.protobuf.Struct rewards = 5;
+  int32 max_uses = 6;
+  int32 current_uses = 7;
+  google.protobuf.Struct conditions = 8;
+  google.protobuf.Timestamp start_at = 9;
+  google.protobuf.Timestamp end_at = 10;
+  string status = 11;
+  google.protobuf.Timestamp created_at = 12;
+  google.protobuf.Timestamp updated_at = 13;
+}
+
+message Leaderboard {
+  string id = 1;
+  string game_id = 2;
+  string name = 3;
+  string display_name = 4;
+  string sort_order = 5;
+  string reset_schedule = 6;
+  optional google.protobuf.Timestamp season_start = 7;
+  optional google.protobuf.Timestamp season_end = 8;
+  int32 max_entries = 9;
+  google.protobuf.Struct metadata = 10;
+  string status = 11;
+  google.protobuf.Timestamp created_at = 12;
+  google.protobuf.Timestamp updated_at = 13;
+}
+
+message LeaderboardEntry {
+  string user_id = 1;
+  double score = 2;
+  int64 rank = 3;
+}
+
+message RemoteConfig {
+  string id = 1;
+  string game_id = 2;
+  string key = 3;
+  google.protobuf.Value value = 4;
+  string value_type = 5;
+  string description = 6;
+  int32 version = 7;
+  google.protobuf.Struct conditions = 8;
+  string status = 9;
+  google.protobuf.Timestamp created_at = 10;
+  google.protobuf.Timestamp updated_at = 11;
+}
+
+// ===== Request/Response Messages =====
+
+// Game Init
+message GameInitRequest { string game_id = 1; string platform = 2; }
+message GameInitResponse {
+  Maintenance maintenance = 1;
+  AppVersion version = 2;
+  google.protobuf.Struct settings = 3;
+}
+
+// Banner
+message ListActiveBannersRequest { string game_id = 1; string platform = 2; }
+message ListBannersResponse { repeated Banner banners = 1; }
+message RecordBannerClickRequest { string game_id = 1; string banner_id = 2; }
+message RecordBannerClickResponse {}
+
+// Event
+message ListActiveEventsRequest { string game_id = 1; }
+message ListEventsResponse { repeated Event events = 1; }
+message ParticipateEventRequest { string game_id = 1; string event_id = 2; }
+message ParticipateEventResponse { EventParticipation participation = 1; }
+message ClaimEventRewardRequest { string game_id = 1; string event_id = 2; }
+message ClaimEventRewardResponse { EventParticipation participation = 1; }
+
+// Push Token
+message RegisterPushTokenRequest { string game_id = 1; string platform = 2; string token = 3; }
+message UnregisterPushTokenRequest { string game_id = 1; }
+message UnregisterPushTokenResponse {}
+
+// Product/Payment
+message ListProductsRequest { string game_id = 1; }
+message ListProductsResponse { repeated Product products = 1; }
+message VerifyReceiptRequest {
+  string game_id = 1; string store = 2; string product_id = 3;
+  string transaction_id = 4; string receipt = 5;
+}
+message PaymentHistoryRequest { string game_id = 1; }
+message ListPaymentsResponse { repeated Payment payments = 1; }
+
+// Analytics
+message TrackEvent {
+  string event_name = 1; google.protobuf.Struct properties = 2;
+  string session_id = 3; string platform = 4; string app_version = 5;
+}
+message TrackEventsRequest { string game_id = 1; repeated TrackEvent events = 2; }
+message TrackEventsResponse {}
+
+// Mail
+message ListMailboxRequest { string game_id = 1; }
+message ListMailsResponse { repeated MailMessage mails = 1; }
+message ReadMailRequest { string game_id = 1; string mail_id = 2; }
+message ReadMailResponse {}
+message ClaimMailRequest { string game_id = 1; string mail_id = 2; }
+
+// Coupon
+message RedeemCouponRequest { string game_id = 1; string code = 2; }
+message RedeemCouponResponse {
+  string coupon_id = 1; string code = 2; repeated google.protobuf.Struct rewards = 3;
+}
+
+// Leaderboard
+message SubmitScoreRequest { string game_id = 1; string leaderboard_id = 2; double score = 3; }
+message SubmitScoreResponse { string user_id = 1; double score = 2; int64 rank = 3; }
+message GetRankingsRequest { string game_id = 1; string leaderboard_id = 2; int32 limit = 3; int32 offset = 4; }
+message GetRankingsResponse { string leaderboard_id = 1; repeated LeaderboardEntry entries = 2; int64 total = 3; }
+message GetMyRankRequest { string game_id = 1; string leaderboard_id = 2; }
+message GetMyRankResponse { string user_id = 1; double score = 2; int64 rank = 3; }
+
+// Remote Config
+message RemoteConfigEntry { string key = 1; google.protobuf.Value value = 2; string value_type = 3; }
+message GetClientConfigsRequest { string game_id = 1; }
+message ClientConfigResponse { repeated RemoteConfigEntry configs = 1; string version = 2; }

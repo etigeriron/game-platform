@@ -1,0 +1,4116 @@
+basePath: /
+definitions:
+  entity.Admin:
+    properties:
+      created_at:
+        type: string
+      email:
+        type: string
+      game_scopes:
+        items:
+          type: string
+        type: array
+      id:
+        type: string
+      name:
+        type: string
+      role:
+        $ref: '#/definitions/entity.AdminRole'
+      status:
+        $ref: '#/definitions/entity.AdminStatus'
+      updated_at:
+        type: string
+    type: object
+  entity.AdminLoginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        minLength: 8
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  entity.AdminRole:
+    enum:
+    - super_admin
+    - admin
+    - operator
+    - viewer
+    type: string
+    x-enum-varnames:
+    - AdminRoleSuperAdmin
+    - AdminRoleAdmin
+    - AdminRoleOperator
+    - AdminRoleViewer
+  entity.AdminStatus:
+    enum:
+    - active
+    - inactive
+    type: string
+    x-enum-varnames:
+    - AdminStatusActive
+    - AdminStatusInactive
+  entity.AppVersion:
+    properties:
+      created_at:
+        type: string
+      game_id:
+        type: string
+      id:
+        type: string
+      min_version:
+        type: string
+      platform:
+        type: string
+      release_note:
+        type: string
+      store_url:
+        type: string
+      updated_at:
+        type: string
+      version:
+        type: string
+    type: object
+  entity.AuditLog:
+    properties:
+      action:
+        type: string
+      admin_email:
+        type: string
+      admin_id:
+        type: string
+      created_at:
+        type: string
+      details:
+        additionalProperties: true
+        type: object
+      id:
+        type: string
+      ip_address:
+        type: string
+      resource_id:
+        type: string
+      resource_type:
+        type: string
+    type: object
+  entity.AuthProvider:
+    enum:
+    - google
+    - apple
+    - guest
+    type: string
+    x-enum-varnames:
+    - AuthProviderGoogle
+    - AuthProviderApple
+    - AuthProviderGuest
+  entity.Banner:
+    properties:
+      click_count:
+        type: integer
+      created_at:
+        type: string
+      end_at:
+        type: string
+      game_id:
+        type: string
+      id:
+        type: string
+      image_url:
+        type: string
+      is_rolling:
+        type: boolean
+      link_type:
+        $ref: '#/definitions/entity.BannerLinkType'
+      link_url:
+        type: string
+      platform:
+        $ref: '#/definitions/entity.BannerPlatform'
+      position:
+        $ref: '#/definitions/entity.BannerPosition'
+      priority:
+        type: integer
+      start_at:
+        type: string
+      status:
+        $ref: '#/definitions/entity.BannerStatus'
+      title:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  entity.BannerLinkType:
+    enum:
+    - internal
+    - external
+    - webview
+    type: string
+    x-enum-varnames:
+    - BannerLinkInternal
+    - BannerLinkExternal
+    - BannerLinkWebview
+  entity.BannerPlatform:
+    enum:
+    - all
+    - ios
+    - android
+    type: string
+    x-enum-varnames:
+    - BannerPlatformAll
+    - BannerPlatformIOS
+    - BannerPlatformAndroid
+  entity.BannerPosition:
+    enum:
+    - main
+    - popup
+    - bottom
+    type: string
+    x-enum-varnames:
+    - BannerPositionMain
+    - BannerPositionPopup
+    - BannerPositionBottom
+  entity.BannerStatus:
+    enum:
+    - draft
+    - active
+    - inactive
+    type: string
+    x-enum-varnames:
+    - BannerStatusDraft
+    - BannerStatusActive
+    - BannerStatusInactive
+  entity.ClientConfigResponse:
+    properties:
+      configs:
+        items:
+          $ref: '#/definitions/entity.RemoteConfigEntry'
+        type: array
+      version:
+        type: string
+    type: object
+  entity.Coupon:
+    properties:
+      code:
+        type: string
+      conditions:
+        additionalProperties: true
+        type: object
+      coupon_type:
+        $ref: '#/definitions/entity.CouponType'
+      created_at:
+        type: string
+      current_uses:
+        type: integer
+      end_at:
+        type: string
+      game_id:
+        type: string
+      id:
+        type: string
+      max_uses:
+        type: integer
+      rewards:
+        items:
+          additionalProperties: true
+          type: object
+        type: array
+      start_at:
+        type: string
+      status:
+        $ref: '#/definitions/entity.CouponStatus'
+      updated_at:
+        type: string
+    type: object
+  entity.CouponStatus:
+    enum:
+    - active
+    - inactive
+    - expired
+    - deleted
+    type: string
+    x-enum-varnames:
+    - CouponStatusActive
+    - CouponStatusInactive
+    - CouponStatusExpired
+    - CouponStatusDeleted
+  entity.CouponType:
+    enum:
+    - single
+    - multi
+    type: string
+    x-enum-varnames:
+    - CouponTypeSingle
+    - CouponTypeMulti
+  entity.CreateAdminRequest:
+    properties:
+      email:
+        type: string
+      game_scopes:
+        items:
+          type: string
+        type: array
+      name:
+        type: string
+      password:
+        minLength: 8
+        type: string
+      role:
+        enum:
+        - super_admin
+        - admin
+        - operator
+        - viewer
+        type: string
+    required:
+    - email
+    - name
+    - password
+    - role
+    type: object
+  entity.CreateAppVersionRequest:
+    properties:
+      min_version:
+        type: string
+      platform:
+        enum:
+        - ios
+        - android
+        type: string
+      release_note:
+        type: string
+      store_url:
+        type: string
+      version:
+        type: string
+    required:
+    - min_version
+    - platform
+    - version
+    type: object
+  entity.CreateBannerRequest:
+    properties:
+      end_at:
+        type: string
+      image_url:
+        type: string
+      is_rolling:
+        type: boolean
+      link_type:
+        enum:
+        - internal
+        - external
+        - webview
+        type: string
+      link_url:
+        type: string
+      platform:
+        enum:
+        - all
+        - ios
+        - android
+        type: string
+      position:
+        enum:
+        - main
+        - popup
+        - bottom
+        type: string
+      priority:
+        type: integer
+      start_at:
+        type: string
+      title:
+        type: string
+    required:
+    - end_at
+    - image_url
+    - start_at
+    - title
+    type: object
+  entity.CreateCouponRequest:
+    properties:
+      code:
+        type: string
+      conditions:
+        additionalProperties: true
+        type: object
+      coupon_type:
+        enum:
+        - single
+        - multi
+        type: string
+      end_at:
+        type: string
+      max_uses:
+        type: integer
+      rewards:
+        items:
+          additionalProperties: true
+          type: object
+        type: array
+      start_at:
+        type: string
+    required:
+    - code
+    - coupon_type
+    - end_at
+    - rewards
+    - start_at
+    type: object
+  entity.CreateEventRequest:
+    properties:
+      conditions:
+        additionalProperties: true
+        type: object
+      description:
+        type: string
+      end_at:
+        type: string
+      event_type:
+        enum:
+        - attendance
+        - mission
+        - collect
+        - custom
+        type: string
+      image_url:
+        type: string
+      max_participants:
+        type: integer
+      rewards:
+        additionalProperties: true
+        type: object
+      start_at:
+        type: string
+      title:
+        type: string
+    required:
+    - end_at
+    - start_at
+    - title
+    type: object
+  entity.CreateGameRequest:
+    properties:
+      name:
+        type: string
+      package_name:
+        type: string
+      settings:
+        additionalProperties: true
+        type: object
+    required:
+    - name
+    - package_name
+    type: object
+  entity.CreateMaintenanceRequest:
+    properties:
+      end_at:
+        type: string
+      is_emergency:
+        type: boolean
+      message:
+        additionalProperties:
+          type: string
+        type: object
+      start_at:
+        type: string
+      title:
+        additionalProperties:
+          type: string
+        type: object
+      whitelist_ips:
+        items:
+          type: string
+        type: array
+      whitelist_users:
+        items:
+          type: string
+        type: array
+    required:
+    - end_at
+    - message
+    - start_at
+    - title
+    type: object
+  entity.CreateProductRequest:
+    properties:
+      currency:
+        type: string
+      description:
+        type: string
+      name:
+        type: string
+      price:
+        type: number
+      product_type:
+        enum:
+        - consumable
+        - non_consumable
+        - subscription
+        type: string
+      rewards:
+        additionalProperties: true
+        type: object
+      sort_order:
+        type: integer
+      store_product_id:
+        type: string
+    required:
+    - currency
+    - name
+    - price
+    - product_type
+    - store_product_id
+    type: object
+  entity.CreatePushScheduleRequest:
+    properties:
+      body:
+        type: string
+      scheduled_at:
+        type: string
+      target_type:
+        enum:
+        - all
+        - segment
+        - user_list
+        - topic
+        type: string
+      target_value:
+        additionalProperties: true
+        type: object
+      template_id:
+        type: string
+      title:
+        type: string
+    required:
+    - body
+    - scheduled_at
+    - target_type
+    - title
+    type: object
+  entity.CreatePushTemplateRequest:
+    properties:
+      body:
+        type: string
+      data:
+        additionalProperties: true
+        type: object
+      name:
+        type: string
+      title:
+        type: string
+    required:
+    - body
+    - name
+    - title
+    type: object
+  entity.DailyStats:
+    properties:
+      date:
+        type: string
+      dau:
+        type: integer
+      revenue:
+        type: number
+    type: object
+  entity.Event:
+    properties:
+      conditions:
+        additionalProperties: true
+        type: object
+      created_at:
+        type: string
+      description:
+        type: string
+      end_at:
+        type: string
+      event_type:
+        $ref: '#/definitions/entity.EventType'
+      game_id:
+        type: string
+      id:
+        type: string
+      image_url:
+        type: string
+      max_participants:
+        type: integer
+      rewards:
+        additionalProperties: true
+        type: object
+      start_at:
+        type: string
+      status:
+        $ref: '#/definitions/entity.EventStatus'
+      title:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  entity.EventParticipation:
+    properties:
+      created_at:
+        type: string
+      event_id:
+        type: string
+      game_id:
+        type: string
+      id:
+        type: string
+      progress:
+        additionalProperties: true
+        type: object
+      rewarded:
+        type: boolean
+      rewarded_at:
+        type: string
+      updated_at:
+        type: string
+      user_id:
+        type: string
+    type: object
+  entity.EventStats:
+    properties:
+      event_name:
+        type: string
+      total_count:
+        type: integer
+      unique_users:
+        type: integer
+    type: object
+  entity.EventStatsResponse:
+    properties:
+      events:
+        items:
+          $ref: '#/definitions/entity.EventStats'
+        type: array
+    type: object
+  entity.EventStatus:
+    enum:
+    - draft
+    - active
+    - ended
+    - inactive
+    type: string
+    x-enum-varnames:
+    - EventStatusDraft
+    - EventStatusActive
+    - EventStatusEnded
+    - EventStatusInactive
+  entity.EventType:
+    enum:
+    - attendance
+    - mission
+    - collect
+    - custom
+    type: string
+    x-enum-varnames:
+    - EventTypeAttendance
+    - EventTypeMission
+    - EventTypeCollect
+    - EventTypeCustom
+  entity.Game:
+    properties:
+      api_key:
+        type: string
+      api_secret:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      package_name:
+        type: string
+      settings:
+        additionalProperties: true
+        type: object
+      status:
+        $ref: '#/definitions/entity.GameStatus'
+      updated_at:
+        type: string
+    type: object
+  entity.GameInitResponse:
+    properties:
+      maintenance:
+        $ref: '#/definitions/entity.Maintenance'
+      settings: {}
+      version:
+        $ref: '#/definitions/entity.AppVersion'
+    type: object
+  entity.GameStatus:
+    enum:
+    - active
+    - inactive
+    - maintenance
+    type: string
+    x-enum-varnames:
+    - GameStatusActive
+    - GameStatusInactive
+    - GameStatusMaintenance
+  entity.GetMyRankResponse:
+    properties:
+      rank:
+        type: integer
+      score:
+        type: number
+      user_id:
+        type: string
+    type: object
+  entity.GetRankingsResponse:
+    properties:
+      entries:
+        items:
+          $ref: '#/definitions/entity.LeaderboardEntry'
+        type: array
+      leaderboard_id:
+        type: string
+      total:
+        type: integer
+    type: object
+  entity.GuestLoginRequest:
+    properties:
+      device_id:
+        type: string
+    required:
+    - device_id
+    type: object
+  entity.LeaderboardEntry:
+    properties:
+      rank:
+        type: integer
+      score:
+        type: number
+      user_id:
+        type: string
+    type: object
+  entity.Mail:
+    properties:
+      attachments:
+        items:
+          additionalProperties: true
+          type: object
+        type: array
+      body:
+        type: string
+      created_at:
+        type: string
+      expires_at:
+        type: string
+      game_id:
+        type: string
+      id:
+        type: string
+      sender_type:
+        $ref: '#/definitions/entity.MailSenderType'
+      target_type:
+        $ref: '#/definitions/entity.MailTargetType'
+      target_value:
+        additionalProperties: true
+        type: object
+      title:
+        type: string
+    type: object
+  entity.MailSenderType:
+    enum:
+    - system
+    - admin
+    type: string
+    x-enum-varnames:
+    - MailSenderSystem
+    - MailSenderAdmin
+  entity.MailTargetType:
+    enum:
+    - all
+    - segment
+    - user
+    type: string
+    x-enum-varnames:
+    - MailTargetAll
+    - MailTargetSegment
+    - MailTargetUser
+  entity.MailWithReceipt:
+    properties:
+      attachments:
+        items:
+          additionalProperties: true
+          type: object
+        type: array
+      body:
+        type: string
+      claimed_at:
+        type: string
+      created_at:
+        type: string
+      expires_at:
+        type: string
+      game_id:
+        type: string
+      id:
+        type: string
+      read_at:
+        type: string
+      sender_type:
+        $ref: '#/definitions/entity.MailSenderType'
+      target_type:
+        $ref: '#/definitions/entity.MailTargetType'
+      target_value:
+        additionalProperties: true
+        type: object
+      title:
+        type: string
+    type: object
+  entity.Maintenance:
+    properties:
+      created_at:
+        type: string
+      end_at:
+        type: string
+      game_id:
+        type: string
+      id:
+        type: string
+      is_emergency:
+        type: boolean
+      message:
+        additionalProperties:
+          type: string
+        type: object
+      start_at:
+        type: string
+      status:
+        $ref: '#/definitions/entity.MaintenanceStatus'
+      title:
+        additionalProperties:
+          type: string
+        type: object
+      updated_at:
+        type: string
+      whitelist_ips:
+        items:
+          type: string
+        type: array
+      whitelist_users:
+        items:
+          type: string
+        type: array
+    type: object
+  entity.MaintenanceStatus:
+    enum:
+    - scheduled
+    - active
+    - ended
+    type: string
+    x-enum-varnames:
+    - MaintenanceStatusScheduled
+    - MaintenanceStatusActive
+    - MaintenanceStatusEnded
+  entity.Payment:
+    properties:
+      amount:
+        type: number
+      created_at:
+        type: string
+      currency:
+        type: string
+      game_id:
+        type: string
+      id:
+        type: string
+      product_id:
+        type: string
+      receipt:
+        type: string
+      refund_reason:
+        type: string
+      status:
+        $ref: '#/definitions/entity.PaymentStatus'
+      store:
+        $ref: '#/definitions/entity.PaymentStore'
+      transaction_id:
+        type: string
+      updated_at:
+        type: string
+      user_id:
+        type: string
+      verified_at:
+        type: string
+    type: object
+  entity.PaymentStatus:
+    enum:
+    - pending
+    - completed
+    - refunded
+    - failed
+    type: string
+    x-enum-varnames:
+    - PaymentStatusPending
+    - PaymentStatusCompleted
+    - PaymentStatusRefunded
+    - PaymentStatusFailed
+  entity.PaymentStore:
+    enum:
+    - apple
+    - google
+    - stripe
+    type: string
+    x-enum-varnames:
+    - PaymentStoreApple
+    - PaymentStoreGoogle
+    - PaymentStoreStripe
+  entity.Product:
+    properties:
+      created_at:
+        type: string
+      currency:
+        type: string
+      description:
+        type: string
+      game_id:
+        type: string
+      id:
+        type: string
+      is_active:
+        type: boolean
+      name:
+        type: string
+      price:
+        type: number
+      product_type:
+        $ref: '#/definitions/entity.ProductType'
+      rewards:
+        additionalProperties: true
+        type: object
+      sort_order:
+        type: integer
+      store_product_id:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  entity.ProductType:
+    enum:
+    - consumable
+    - non_consumable
+    - subscription
+    type: string
+    x-enum-varnames:
+    - ProductTypeConsumable
+    - ProductTypeNonConsumable
+    - ProductTypeSubscription
+  entity.PushSchedule:
+    properties:
+      body:
+        type: string
+      created_at:
+        type: string
+      fail_count:
+        type: integer
+      game_id:
+        type: string
+      id:
+        type: string
+      scheduled_at:
+        type: string
+      sent_at:
+        type: string
+      status:
+        $ref: '#/definitions/entity.PushScheduleStatus'
+      success_count:
+        type: integer
+      target_type:
+        $ref: '#/definitions/entity.PushTargetType'
+      target_value:
+        additionalProperties: true
+        type: object
+      template_id:
+        type: string
+      title:
+        type: string
+      total_count:
+        type: integer
+      updated_at:
+        type: string
+    type: object
+  entity.PushScheduleStatus:
+    enum:
+    - pending
+    - sending
+    - sent
+    - failed
+    - cancelled
+    type: string
+    x-enum-varnames:
+    - PushScheduleStatusPending
+    - PushScheduleStatusSending
+    - PushScheduleStatusSent
+    - PushScheduleStatusFailed
+    - PushScheduleStatusCancelled
+  entity.PushTargetType:
+    enum:
+    - all
+    - segment
+    - user_list
+    - topic
+    type: string
+    x-enum-varnames:
+    - PushTargetAll
+    - PushTargetSegment
+    - PushTargetUserList
+    - PushTargetTopic
+  entity.PushTemplate:
+    properties:
+      body:
+        type: string
+      created_at:
+        type: string
+      data:
+        additionalProperties: true
+        type: object
+      game_id:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      title:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  entity.PushToken:
+    properties:
+      created_at:
+        type: string
+      game_id:
+        type: string
+      id:
+        type: string
+      is_active:
+        type: boolean
+      platform:
+        type: string
+      token:
+        type: string
+      updated_at:
+        type: string
+      user_id:
+        type: string
+    type: object
+  entity.RedeemCouponRequest:
+    properties:
+      code:
+        type: string
+    required:
+    - code
+    type: object
+  entity.RedeemCouponResponse:
+    properties:
+      code:
+        type: string
+      coupon_id:
+        type: string
+      rewards:
+        items:
+          additionalProperties: true
+          type: object
+        type: array
+    type: object
+  entity.RefreshTokenRequest:
+    properties:
+      refresh_token:
+        type: string
+    required:
+    - refresh_token
+    type: object
+  entity.RefundRequest:
+    properties:
+      reason:
+        type: string
+    required:
+    - reason
+    type: object
+  entity.RegisterPushTokenRequest:
+    properties:
+      platform:
+        enum:
+        - ios
+        - android
+        type: string
+      token:
+        type: string
+    required:
+    - platform
+    - token
+    type: object
+  entity.RemoteConfigEntry:
+    properties:
+      key:
+        type: string
+      value: {}
+      value_type:
+        type: string
+    type: object
+  entity.RetentionCohort:
+    properties:
+      cohort_date:
+        type: string
+      cohort_size:
+        type: integer
+      d1:
+        type: number
+      d3:
+        type: number
+      d7:
+        type: number
+      d14:
+        type: number
+      d30:
+        type: number
+    type: object
+  entity.RetentionResponse:
+    properties:
+      cohorts:
+        items:
+          $ref: '#/definitions/entity.RetentionCohort'
+        type: array
+    type: object
+  entity.RevenueDaily:
+    properties:
+      arppu:
+        type: number
+      arpu:
+        type: number
+      date:
+        type: string
+      paying_users:
+        type: integer
+      revenue:
+        type: number
+      transactions:
+        type: integer
+    type: object
+  entity.RevenueResponse:
+    properties:
+      avg_arppu:
+        type: number
+      avg_arpu:
+        type: number
+      daily:
+        items:
+          $ref: '#/definitions/entity.RevenueDaily'
+        type: array
+      total_revenue:
+        type: number
+    type: object
+  entity.SendMailRequest:
+    properties:
+      attachments:
+        items:
+          additionalProperties: true
+          type: object
+        type: array
+      body:
+        type: string
+      expires_at:
+        type: string
+      sender_type:
+        enum:
+        - system
+        - admin
+        type: string
+      target_type:
+        enum:
+        - all
+        - segment
+        - user
+        type: string
+      target_value:
+        additionalProperties: true
+        type: object
+      title:
+        type: string
+    required:
+    - body
+    - target_type
+    - title
+    type: object
+  entity.SendPushRequest:
+    properties:
+      body:
+        type: string
+      data:
+        additionalProperties: true
+        type: object
+      target_type:
+        enum:
+        - all
+        - segment
+        - user_list
+        - topic
+        type: string
+      target_value:
+        additionalProperties: true
+        type: object
+      title:
+        type: string
+    required:
+    - body
+    - target_type
+    - title
+    type: object
+  entity.SocialLoginRequest:
+    properties:
+      provider:
+        $ref: '#/definitions/entity.AuthProvider'
+      token:
+        type: string
+    required:
+    - provider
+    - token
+    type: object
+  entity.StatsOverview:
+    properties:
+      arppu:
+        type: number
+      arpu:
+        type: number
+      date:
+        type: string
+      dau:
+        type: integer
+      game_id:
+        type: string
+      mau:
+        type: integer
+      new_users:
+        type: integer
+      paying_users:
+        type: integer
+      total_revenue:
+        type: number
+    type: object
+  entity.StatsOverviewResponse:
+    properties:
+      daily:
+        items:
+          $ref: '#/definitions/entity.DailyStats'
+        type: array
+      summary:
+        $ref: '#/definitions/entity.StatsOverview'
+    type: object
+  entity.SubmitScoreRequest:
+    properties:
+      score:
+        type: number
+    required:
+    - score
+    type: object
+  entity.SubmitScoreResponse:
+    properties:
+      rank:
+        type: integer
+      score:
+        type: number
+      user_id:
+        type: string
+    type: object
+  entity.TokenPair:
+    properties:
+      access_token:
+        type: string
+      expires_in:
+        type: integer
+      refresh_token:
+        type: string
+    type: object
+  entity.TrackEventRequest:
+    properties:
+      app_version:
+        type: string
+      event_name:
+        type: string
+      platform:
+        enum:
+        - ios
+        - android
+        type: string
+      properties:
+        additionalProperties: true
+        type: object
+      session_id:
+        type: string
+    required:
+    - event_name
+    type: object
+  entity.TrackEventsRequest:
+    properties:
+      events:
+        items:
+          $ref: '#/definitions/entity.TrackEventRequest'
+        maxItems: 100
+        minItems: 1
+        type: array
+    required:
+    - events
+    type: object
+  entity.UpdateAdminRequest:
+    properties:
+      game_scopes:
+        items:
+          type: string
+        type: array
+      name:
+        type: string
+      password:
+        minLength: 8
+        type: string
+      role:
+        enum:
+        - super_admin
+        - admin
+        - operator
+        - viewer
+        type: string
+      status:
+        enum:
+        - active
+        - inactive
+        type: string
+    type: object
+  entity.UpdateBannerRequest:
+    properties:
+      end_at:
+        type: string
+      image_url:
+        type: string
+      is_rolling:
+        type: boolean
+      link_type:
+        enum:
+        - internal
+        - external
+        - webview
+        type: string
+      link_url:
+        type: string
+      platform:
+        enum:
+        - all
+        - ios
+        - android
+        type: string
+      position:
+        enum:
+        - main
+        - popup
+        - bottom
+        type: string
+      priority:
+        type: integer
+      start_at:
+        type: string
+      status:
+        enum:
+        - draft
+        - active
+        - inactive
+        type: string
+      title:
+        type: string
+    type: object
+  entity.UpdateCouponRequest:
+    properties:
+      conditions:
+        additionalProperties: true
+        type: object
+      end_at:
+        type: string
+      max_uses:
+        type: integer
+      rewards:
+        items:
+          additionalProperties: true
+          type: object
+        type: array
+      start_at:
+        type: string
+      status:
+        enum:
+        - active
+        - inactive
+        - expired
+        type: string
+    type: object
+  entity.UpdateEventRequest:
+    properties:
+      conditions:
+        additionalProperties: true
+        type: object
+      description:
+        type: string
+      end_at:
+        type: string
+      event_type:
+        enum:
+        - attendance
+        - mission
+        - collect
+        - custom
+        type: string
+      image_url:
+        type: string
+      max_participants:
+        type: integer
+      rewards:
+        additionalProperties: true
+        type: object
+      start_at:
+        type: string
+      status:
+        enum:
+        - draft
+        - active
+        - ended
+        - inactive
+        type: string
+      title:
+        type: string
+    type: object
+  entity.UpdateGameRequest:
+    properties:
+      name:
+        type: string
+      package_name:
+        type: string
+      settings:
+        additionalProperties: true
+        type: object
+      status:
+        enum:
+        - active
+        - inactive
+        - maintenance
+        type: string
+    type: object
+  entity.UpdateMaintenanceRequest:
+    properties:
+      end_at:
+        type: string
+      is_emergency:
+        type: boolean
+      message:
+        additionalProperties:
+          type: string
+        type: object
+      start_at:
+        type: string
+      status:
+        enum:
+        - scheduled
+        - active
+        - ended
+        type: string
+      title:
+        additionalProperties:
+          type: string
+        type: object
+      whitelist_ips:
+        items:
+          type: string
+        type: array
+      whitelist_users:
+        items:
+          type: string
+        type: array
+    type: object
+  entity.UpdateProductRequest:
+    properties:
+      currency:
+        type: string
+      description:
+        type: string
+      is_active:
+        type: boolean
+      name:
+        type: string
+      price:
+        type: number
+      product_type:
+        enum:
+        - consumable
+        - non_consumable
+        - subscription
+        type: string
+      rewards:
+        additionalProperties: true
+        type: object
+      sort_order:
+        type: integer
+      store_product_id:
+        type: string
+    type: object
+  entity.UpdatePushTemplateRequest:
+    properties:
+      body:
+        type: string
+      data:
+        additionalProperties: true
+        type: object
+      name:
+        type: string
+      title:
+        type: string
+    type: object
+  entity.VerifyReceiptRequest:
+    properties:
+      product_id:
+        type: string
+      receipt:
+        type: string
+      store:
+        enum:
+        - apple
+        - google
+        type: string
+      transaction_id:
+        type: string
+    required:
+    - product_id
+    - receipt
+    - store
+    - transaction_id
+    type: object
+  response.ErrorBody:
+    properties:
+      code:
+        type: string
+      details: {}
+      message:
+        type: string
+    type: object
+  response.ErrorResponse:
+    properties:
+      error:
+        $ref: '#/definitions/response.ErrorBody'
+      success:
+        type: boolean
+    type: object
+  response.Meta:
+    properties:
+      cursor:
+        type: string
+      has_more:
+        type: boolean
+      total:
+        type: integer
+    type: object
+  response.SuccessResponse:
+    properties:
+      data: {}
+      meta:
+        $ref: '#/definitions/response.Meta'
+      success:
+        type: boolean
+    type: object
+host: localhost:51311
+info:
+  contact: {}
+  description: 멀티게임 백엔드 플랫폼 API
+  title: game-platform API
+  version: "1.0"
+paths:
+  /v1/admin/admins:
+    get:
+      description: 전체 관리자 목록을 조회한다.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/entity.Admin'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 관리자 목록 조회'
+      tags:
+      - Admin - Management
+    post:
+      consumes:
+      - application/json
+      description: 새 관리자를 생성한다 (super_admin만 가능).
+      parameters:
+      - description: 관리자 생성 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.CreateAdminRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Admin'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 관리자 생성'
+      tags:
+      - Admin - Management
+  /v1/admin/admins/{id}:
+    delete:
+      description: 관리자를 삭제한다 (super_admin만 가능).
+      parameters:
+      - description: 관리자 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 관리자 삭제'
+      tags:
+      - Admin - Management
+    get:
+      description: 관리자 정보를 조회한다.
+      parameters:
+      - description: 관리자 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Admin'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 관리자 상세 조회'
+      tags:
+      - Admin - Management
+    patch:
+      consumes:
+      - application/json
+      description: 관리자 정보를 수정한다.
+      parameters:
+      - description: 관리자 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: 관리자 수정 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.UpdateAdminRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Admin'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 관리자 수정'
+      tags:
+      - Admin - Management
+  /v1/admin/audit-logs:
+    get:
+      description: 최근 감사 로그를 조회한다.
+      parameters:
+      - description: 조회 개수 (기본값 50)
+        in: query
+        name: limit
+        type: integer
+      - description: 관리자 ID (특정 관리자 로그만)
+        in: query
+        name: admin_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/entity.AuditLog'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 감사 로그 조회'
+      tags:
+      - Admin - AuditLog
+  /v1/admin/auth/login:
+    post:
+      consumes:
+      - application/json
+      description: 이메일/비밀번호로 관리자 로그인한다.
+      parameters:
+      - description: 로그인 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.AdminLoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: 관리자 로그인
+      tags:
+      - Admin - Auth
+  /v1/admin/games:
+    get:
+      description: 전체 게임 목록을 조회한다.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/entity.Game'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 게임 목록 조회'
+      tags:
+      - Admin - Game
+    post:
+      consumes:
+      - application/json
+      description: 새 게임을 생성한다. API Key/Secret은 자동 생성된다.
+      parameters:
+      - description: 게임 생성 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.CreateGameRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Game'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 게임 생성'
+      tags:
+      - Admin - Game
+  /v1/admin/games/{game_id}:
+    get:
+      description: 게임 상세 정보를 조회한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Game'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 게임 상세 조회'
+      tags:
+      - Admin - Game
+    patch:
+      consumes:
+      - application/json
+      description: 게임 정보를 수정한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: 게임 수정 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.UpdateGameRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Game'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 게임 수정'
+      tags:
+      - Admin - Game
+  /v1/admin/games/{game_id}/banners:
+    get:
+      description: 게임의 전체 배너 목록을 조회한다 (모든 상태 포함).
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/entity.Banner'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 배너 목록 조회'
+      tags:
+      - Admin - Banner
+    post:
+      consumes:
+      - application/json
+      description: 새 배너를 생성한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 배너 생성 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.CreateBannerRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Banner'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 배너 생성'
+      tags:
+      - Admin - Banner
+  /v1/admin/games/{game_id}/banners/{id}:
+    delete:
+      description: 배너를 삭제한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 배너 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: 삭제 성공
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 배너 삭제'
+      tags:
+      - Admin - Banner
+    get:
+      description: 배너 상세 정보를 조회한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 배너 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Banner'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 배너 상세 조회'
+      tags:
+      - Admin - Banner
+    patch:
+      consumes:
+      - application/json
+      description: 배너 정보를 수정한다. 변경할 필드만 전송.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 배너 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: 배너 수정 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.UpdateBannerRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Banner'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 배너 수정'
+      tags:
+      - Admin - Banner
+  /v1/admin/games/{game_id}/coupons:
+    get:
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/entity.Coupon'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 쿠폰 목록 조회'
+      tags:
+      - Admin - Coupon
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 쿠폰 생성 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.CreateCouponRequest'
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Coupon'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 쿠폰 생성'
+      tags:
+      - Admin - Coupon
+  /v1/admin/games/{game_id}/coupons/{id}:
+    delete:
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 쿠폰 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: 삭제 성공
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 쿠폰 삭제'
+      tags:
+      - Admin - Coupon
+    get:
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 쿠폰 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Coupon'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 쿠폰 상세 조회'
+      tags:
+      - Admin - Coupon
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 쿠폰 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: 쿠폰 수정 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.UpdateCouponRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Coupon'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 쿠폰 수정'
+      tags:
+      - Admin - Coupon
+  /v1/admin/games/{game_id}/events:
+    get:
+      description: 게임의 전체 이벤트 목록을 조회한다 (모든 상태 포함).
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/entity.Event'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 이벤트 목록 조회'
+      tags:
+      - Admin - Event
+    post:
+      consumes:
+      - application/json
+      description: 새 이벤트를 생성한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 이벤트 생성 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.CreateEventRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Event'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 이벤트 생성'
+      tags:
+      - Admin - Event
+  /v1/admin/games/{game_id}/events/{id}:
+    delete:
+      description: 이벤트를 삭제한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 이벤트 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: 삭제 성공
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 이벤트 삭제'
+      tags:
+      - Admin - Event
+    get:
+      description: 이벤트 상세 정보를 조회한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 이벤트 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Event'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 이벤트 상세 조회'
+      tags:
+      - Admin - Event
+    patch:
+      consumes:
+      - application/json
+      description: 이벤트 정보를 수정한다. 변경할 필드만 전송.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 이벤트 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: 이벤트 수정 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.UpdateEventRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Event'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 이벤트 수정'
+      tags:
+      - Admin - Event
+  /v1/admin/games/{game_id}/mails:
+    get:
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/entity.Mail'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 우편 목록 조회'
+      tags:
+      - Admin - Mail
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 우편 발송 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.SendMailRequest'
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Mail'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 우편 발송'
+      tags:
+      - Admin - Mail
+  /v1/admin/games/{game_id}/mails/{id}:
+    get:
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 우편 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Mail'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 우편 상세 조회'
+      tags:
+      - Admin - Mail
+  /v1/admin/games/{game_id}/maintenances:
+    get:
+      description: 게임의 전체 점검 목록을 조회한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/entity.Maintenance'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 점검 목록 조회'
+      tags:
+      - Admin - Maintenance
+    post:
+      consumes:
+      - application/json
+      description: 새 점검을 생성한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 점검 생성 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.CreateMaintenanceRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Maintenance'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 점검 생성'
+      tags:
+      - Admin - Maintenance
+  /v1/admin/games/{game_id}/maintenances/{id}:
+    get:
+      description: 점검 상세 정보를 조회한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 점검 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Maintenance'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 점검 상세 조회'
+      tags:
+      - Admin - Maintenance
+    patch:
+      consumes:
+      - application/json
+      description: 점검 정보를 수정한다. 변경할 필드만 전송.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 점검 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: 점검 수정 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.UpdateMaintenanceRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Maintenance'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 점검 수정'
+      tags:
+      - Admin - Maintenance
+  /v1/admin/games/{game_id}/payments:
+    get:
+      description: 게임의 전체 결제 이력을 조회한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/entity.Payment'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 결제 이력 조회'
+      tags:
+      - Admin - Payment
+  /v1/admin/games/{game_id}/payments/{id}/refund:
+    post:
+      consumes:
+      - application/json
+      description: 완료된 결제를 환불 처리한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 결제 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: 환불 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.RefundRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Payment'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 환불 처리'
+      tags:
+      - Admin - Payment
+  /v1/admin/games/{game_id}/products:
+    get:
+      description: 게임의 전체 상품 목록을 조회한다 (비활성 포함).
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/entity.Product'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 상품 목록 조회'
+      tags:
+      - Admin - Product
+    post:
+      consumes:
+      - application/json
+      description: 새 상품을 등록한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 상품 등록 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.CreateProductRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Product'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 상품 등록'
+      tags:
+      - Admin - Product
+  /v1/admin/games/{game_id}/products/{id}:
+    patch:
+      consumes:
+      - application/json
+      description: 상품 정보를 수정한다. 변경할 필드만 전송.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 상품 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: 상품 수정 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.UpdateProductRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Product'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 상품 수정'
+      tags:
+      - Admin - Product
+  /v1/admin/games/{game_id}/push/schedules:
+    get:
+      description: 게임의 스케줄 푸시 목록을 조회한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/entity.PushSchedule'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 스케줄 푸시 목록'
+      tags:
+      - Admin - Push
+    post:
+      consumes:
+      - application/json
+      description: 예약 발송을 생성한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 스케줄 생성 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.CreatePushScheduleRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.PushSchedule'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 스케줄 푸시 생성'
+      tags:
+      - Admin - Push
+  /v1/admin/games/{game_id}/push/schedules/{id}:
+    delete:
+      description: 대기 중인 스케줄 푸시를 취소한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 스케줄 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: 취소 성공
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 스케줄 푸시 취소'
+      tags:
+      - Admin - Push
+    get:
+      description: 스케줄 푸시 상세 정보와 발송 결과를 조회한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 스케줄 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.PushSchedule'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 스케줄 푸시 상세'
+      tags:
+      - Admin - Push
+  /v1/admin/games/{game_id}/push/send:
+    post:
+      consumes:
+      - application/json
+      description: 대상 유저들에게 즉시 푸시를 발송한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 푸시 발송 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.SendPushRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.PushSchedule'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 즉시 푸시 발송'
+      tags:
+      - Admin - Push
+  /v1/admin/games/{game_id}/push/templates:
+    get:
+      description: 게임의 푸시 템플릿 목록을 조회한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/entity.PushTemplate'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 푸시 템플릿 목록'
+      tags:
+      - Admin - Push Template
+    post:
+      consumes:
+      - application/json
+      description: 새 푸시 템플릿을 생성한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 템플릿 생성 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.CreatePushTemplateRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.PushTemplate'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 푸시 템플릿 생성'
+      tags:
+      - Admin - Push Template
+  /v1/admin/games/{game_id}/push/templates/{id}:
+    delete:
+      description: 푸시 템플릿을 삭제한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 템플릿 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: 삭제 성공
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 푸시 템플릿 삭제'
+      tags:
+      - Admin - Push Template
+    get:
+      description: 푸시 템플릿 상세 정보를 조회한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 템플릿 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.PushTemplate'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 푸시 템플릿 상세'
+      tags:
+      - Admin - Push Template
+    patch:
+      consumes:
+      - application/json
+      description: 푸시 템플릿을 수정한다. 변경할 필드만 전송.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 템플릿 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: 템플릿 수정 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.UpdatePushTemplateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.PushTemplate'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 푸시 템플릿 수정'
+      tags:
+      - Admin - Push Template
+  /v1/admin/games/{game_id}/stats/events:
+    get:
+      description: Returns aggregated event counts and unique users per event name.
+      parameters:
+      - description: Game ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: Start date (YYYY-MM-DD)
+        in: query
+        name: start_date
+        type: string
+      - description: End date (YYYY-MM-DD)
+        in: query
+        name: end_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.EventStatsResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[Admin] Event statistics'
+      tags:
+      - Admin - Analytics
+  /v1/admin/games/{game_id}/stats/overview:
+    get:
+      description: Returns DAU, MAU, revenue summary and daily trend for the game.
+      parameters:
+      - description: Game ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: Start date (YYYY-MM-DD)
+        in: query
+        name: start_date
+        type: string
+      - description: End date (YYYY-MM-DD)
+        in: query
+        name: end_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.StatsOverviewResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[Admin] Statistics overview'
+      tags:
+      - Admin - Analytics
+  /v1/admin/games/{game_id}/stats/retention:
+    get:
+      description: Returns cohort-based D1/D3/D7/D14/D30 retention data.
+      parameters:
+      - description: Game ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: Start date (YYYY-MM-DD)
+        in: query
+        name: start_date
+        type: string
+      - description: End date (YYYY-MM-DD)
+        in: query
+        name: end_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.RetentionResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[Admin] Retention analysis'
+      tags:
+      - Admin - Analytics
+  /v1/admin/games/{game_id}/stats/revenue:
+    get:
+      description: Returns daily revenue, ARPU, ARPPU breakdown.
+      parameters:
+      - description: Game ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: Start date (YYYY-MM-DD)
+        in: query
+        name: start_date
+        type: string
+      - description: End date (YYYY-MM-DD)
+        in: query
+        name: end_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.RevenueResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[Admin] Revenue analysis'
+      tags:
+      - Admin - Analytics
+  /v1/admin/games/{game_id}/versions:
+    get:
+      description: 게임의 앱 버전 목록을 조회한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/entity.AppVersion'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 앱 버전 목록 조회'
+      tags:
+      - Admin - AppVersion
+    put:
+      consumes:
+      - application/json
+      description: 앱 버전을 생성하거나 기존 버전을 수정한다 (game_id + platform 기준 upsert).
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 앱 버전 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.CreateAppVersionRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.AppVersion'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: '[어드민] 앱 버전 생성/수정'
+      tags:
+      - Admin - AppVersion
+  /v1/auth/login/guest:
+    post:
+      consumes:
+      - application/json
+      description: 디바이스 ID 기반 게스트 로그인. 기존 게스트 계정이 있으면 재로그인, 없으면 자동 생성.
+      parameters:
+      - description: 게스트 로그인 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.GuestLoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 토큰 쌍 반환
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.TokenPair'
+              type: object
+        "400":
+          description: 잘못된 요청
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: 게스트 로그인
+      tags:
+      - Auth
+  /v1/auth/login/social:
+    post:
+      consumes:
+      - application/json
+      description: Google/Apple 소셜 프로바이더 토큰으로 로그인한다. 신규 유저인 경우 자동 가입된다.
+      parameters:
+      - description: 소셜 로그인 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.SocialLoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 토큰 쌍 반환
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.TokenPair'
+              type: object
+        "400":
+          description: 잘못된 요청
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: 토큰 검증 실패
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: 소셜 로그인
+      tags:
+      - Auth
+  /v1/auth/logout:
+    post:
+      description: 현재 세션의 Refresh Token을 무효화한다.
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: 로그아웃 성공
+        "401":
+          description: 인증 필요
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: 로그아웃
+      tags:
+      - Auth
+  /v1/auth/refresh:
+    post:
+      consumes:
+      - application/json
+      description: Refresh Token으로 새 Access Token + Refresh Token 쌍을 발급받는다.
+      parameters:
+      - description: 토큰 갱신 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.RefreshTokenRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 새 토큰 쌍 반환
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.TokenPair'
+              type: object
+        "401":
+          description: 토큰 만료 또는 무효
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: 토큰 갱신
+      tags:
+      - Auth
+  /v1/games/{game_id}/analytics/events:
+    post:
+      consumes:
+      - application/json
+      description: Receives a batch of analytics events from the client.
+      parameters:
+      - description: Game ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: Event batch
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.TrackEventsRequest'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: Events accepted
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Collect analytics events
+      tags:
+      - Analytics
+  /v1/games/{game_id}/banners:
+    get:
+      description: 현재 활성화된 배너 목록을 조회한다. 플랫폼별 필터링 지원.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 플랫폼 필터 (all, ios, android)
+        in: query
+        name: platform
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/entity.Banner'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: 활성 배너 목록 조회
+      tags:
+      - Banner
+  /v1/games/{game_id}/banners/{id}/click:
+    post:
+      description: 배너 클릭 수를 1 증가시킨다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 배너 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: 클릭 기록 성공
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: 배너 클릭 기록
+      tags:
+      - Banner
+  /v1/games/{game_id}/config:
+    get:
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.ClientConfigResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: 원격 설정 조회
+      tags:
+      - RemoteConfig
+  /v1/games/{game_id}/coupons/redeem:
+    post:
+      consumes:
+      - application/json
+      description: 쿠폰 코드를 입력하여 보상을 수령한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 쿠폰 사용 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.RedeemCouponRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.RedeemCouponResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: 쿠폰 사용
+      tags:
+      - Coupon
+  /v1/games/{game_id}/events:
+    get:
+      description: 현재 활성화된 이벤트 목록을 조회한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/entity.Event'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: 활성 이벤트 목록 조회
+      tags:
+      - Event
+  /v1/games/{game_id}/events/{id}/claim:
+    post:
+      description: 참여한 이벤트의 보상을 수령한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 이벤트 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: 보상 수령 성공
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: 이벤트 보상 수령
+      tags:
+      - Event
+  /v1/games/{game_id}/events/{id}/participate:
+    post:
+      description: 이벤트에 참여한다. 중복 참여 불가.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 이벤트 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.EventParticipation'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: 이벤트 참여
+      tags:
+      - Event
+  /v1/games/{game_id}/init:
+    get:
+      description: 게임 시작 시 필요한 초기 데이터(점검 상태, 앱 버전)를 통합 조회한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 플랫폼 (ios, android)
+        in: query
+        name: platform
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.GameInitResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: 게임 초기화 데이터 조회
+      tags:
+      - Game
+  /v1/games/{game_id}/leaderboards/{id}/me:
+    get:
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 리더보드 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.GetMyRankResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: 내 순위 조회
+      tags:
+      - Leaderboard
+  /v1/games/{game_id}/leaderboards/{id}/rankings:
+    get:
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 리더보드 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: 조회 수 (기본 50)
+        in: query
+        name: limit
+        type: integer
+      - description: 오프셋 (기본 0)
+        in: query
+        name: offset
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.GetRankingsResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: 랭킹 목록 조회
+      tags:
+      - Leaderboard
+  /v1/games/{game_id}/leaderboards/{id}/score:
+    post:
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 리더보드 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: 점수 등록 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.SubmitScoreRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.SubmitScoreResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: 점수 등록
+      tags:
+      - Leaderboard
+  /v1/games/{game_id}/mails:
+    get:
+      description: 내 수신함의 우편 목록을 조회한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/entity.MailWithReceipt'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: 수신함 조회
+      tags:
+      - Mail
+  /v1/games/{game_id}/mails/{id}/claim:
+    post:
+      description: 우편의 첨부 보상을 수령한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 우편 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Mail'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: 우편 보상 수령
+      tags:
+      - Mail
+  /v1/games/{game_id}/mails/{id}/read:
+    post:
+      description: 우편을 읽음 처리한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 우편 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: 읽음 처리 성공
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: 우편 읽음 처리
+      tags:
+      - Mail
+  /v1/games/{game_id}/payments/history:
+    get:
+      description: 내 결제 이력을 조회한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/entity.Payment'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: 결제 이력 조회
+      tags:
+      - Payment
+  /v1/games/{game_id}/payments/verify:
+    post:
+      consumes:
+      - application/json
+      description: 스토어 영수증을 검증하고 결제를 처리한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 영수증 검증 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.VerifyReceiptRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.Payment'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: 영수증 검증
+      tags:
+      - Payment
+  /v1/games/{game_id}/products:
+    get:
+      description: 활성화된 상품 목록을 조회한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/entity.Product'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: 상품 목록 조회
+      tags:
+      - Product
+  /v1/games/{game_id}/push/token:
+    delete:
+      description: 유저의 게임 푸시 토큰을 삭제한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: 삭제 성공
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: 푸시 토큰 삭제
+      tags:
+      - Push
+    post:
+      consumes:
+      - application/json
+      description: 디바이스 푸시 토큰을 등록하거나 갱신한다.
+      parameters:
+      - description: 게임 ID
+        in: path
+        name: game_id
+        required: true
+        type: string
+      - description: 푸시 토큰 등록 요청
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/entity.RegisterPushTokenRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.PushToken'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: 푸시 토큰 등록/갱신
+      tags:
+      - Push
+securityDefinitions:
+  BearerAuth:
+    description: Bearer {access_token}
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

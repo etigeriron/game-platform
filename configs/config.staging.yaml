@@ -1,0 +1,14 @@
+# configs/config.staging.yaml
+# 스테이징 환경 오버라이드
+
+server:
+  mode: "release"
+
+observability:
+  log:
+    level: "debug"
+    format: "json"
+  tracing:
+    enabled: true
+  metrics:
+    enabled: true

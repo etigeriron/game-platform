@@ -1,0 +1,42 @@
+# .golangci.yml
+# golangci-lint 설정
+
+run:
+  go: "1.25"
+  timeout: 5m
+
+linters:
+  enable:
+    - errcheck
+    - gosimple
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+    - gofmt
+    - goimports
+    - misspell
+    - unconvert
+    - goconst
+    - gosec
+    - prealloc
+
+linters-settings:
+  govet:
+    check-shadowing: false
+  errcheck:
+    check-type-assertions: true
+  goconst:
+    min-len: 3
+    min-occurrences: 3
+
+issues:
+  exclude-dirs:
+    - ent       # ent 자동 생성 코드 제외
+    - api       # swagger 자동 생성 코드 제외
+    - docs      # swagger docs 제외
+  exclude-rules:
+    - path: _test\.go
+      linters:
+        - errcheck
+        - gosec

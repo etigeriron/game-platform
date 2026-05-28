@@ -1,0 +1,10 @@
+# configs/config.dev.yaml
+# 개발 환경 오버라이드
+
+server:
+  mode: "debug"
+
+observability:
+  log:
+    level: "debug"
+    format: "console"

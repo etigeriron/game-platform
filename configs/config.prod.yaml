@@ -1,0 +1,22 @@
+# configs/config.prod.yaml
+# 운영 환경 오버라이드 (민감 정보는 환경 변수로 주입)
+
+server:
+  mode: "release"
+
+database:
+  ssl_mode: "require"
+  max_open_conns: 100
+  max_idle_conns: 25
+
+redis:
+  pool_size: 100
+
+observability:
+  log:
+    level: "info"
+    format: "json"
+  tracing:
+    enabled: true
+  metrics:
+    enabled: true
